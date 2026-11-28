@@ -56,7 +56,7 @@
 			class="mx-auto mb-8"
 			alt="アクセスカウンター"
 		/>
-		<a href="https://moecounter.atserver186.jp/" class="link-main mb-10" target="_blank">
+		<a href="https://counter.atserver186.jp/" class="link-main mb-10" target="_blank">
 			<div class="link-main-underline">
 				<span>このアクセスカウンターを使う</span>
 				<i class="fa-solid fa-up-right-from-square"></i>
