@@ -25,15 +25,30 @@
 	];
 
 	const socialLinks = [
-		{ href: 'https://x.com/t_aoki186/', label: 'X(旧Twitter)', iconcat: 'fa-brands', icon: 'fa-x-twitter' },
+		{
+			href: 'https://x.com/t_aoki186/',
+			label: 'X(旧Twitter)',
+			iconcat: 'fa-brands',
+			icon: 'fa-x-twitter'
+		},
 		{
 			href: 'https://misskey.io/@t_aoki186/',
 			label: 'Misskey.io',
 			iconcat: 'custom-icon',
 			icon: 'social-misskey-mi'
 		},
-		{ href: 'https://github.com/t-aoki186/', label: 'Github', iconcat: 'fa-brands', icon: 'fa-github' },
-		{ href: 'https://gitlab.atserver186.jp/t-aoki186/', label: 'Gitlab(ats)', iconcat: 'fa-brands', icon: 'fa-gitlab' }
+		{
+			href: 'https://github.com/t-aoki186/',
+			label: 'Github',
+			iconcat: 'fa-brands',
+			icon: 'fa-github'
+		},
+		{
+			href: 'https://gitlab.atserver186.jp/t-aoki186/',
+			label: 'Gitlab(ats)',
+			iconcat: 'fa-brands',
+			icon: 'fa-gitlab'
+		}
 	];
 
 	const infoMenuLinks = [
@@ -165,6 +180,16 @@
 					{/each}
 				</ul>
 			</nav>
+			<hr class="main-hr" />
+			<div class="flex mx-4 mt-2">
+				{#each socialLinks as link (link)}
+					<li class="list-none">
+						<a href={link.href} title={link.label} target="_blank">
+							<i class={`${link.iconcat} ${link.icon} text-2xl text-black`} aria-hidden="true"></i>
+						</a>
+					</li>
+				{/each}
+			</div>
 		</div>
 	</div>
 </header>
@@ -173,7 +198,7 @@
 	{@render children()}
 </section>
 
-<footer class="footer-bg-color md:p-15 p-5">
+<footer class="footer-bg-color p-5 md:p-15">
 	<div class="mb-5 hidden md:grid md:grid-cols-3 md:gap-4">
 		<div class="">
 			<img
@@ -224,8 +249,8 @@
 					class="accordion-trigger py-4"
 					aria-expanded={openedFooterInfo}
 					aria-controls="footer-information"
-					onclick={() => (openedFooterInfo = !openedFooterInfo)}
-				>Information</button>
+					onclick={() => (openedFooterInfo = !openedFooterInfo)}>Information</button
+				>
 				<div
 					id="footer-information"
 					class="accordion-content"
@@ -247,8 +272,8 @@
 					class="accordion-trigger py-4"
 					aria-expanded={openedFooterPolicies}
 					aria-controls="footer-policies"
-					onclick={() => (openedFooterPolicies = !openedFooterPolicies)}
-				>Policies</button>
+					onclick={() => (openedFooterPolicies = !openedFooterPolicies)}>Policies</button
+				>
 				<div
 					id="footer-policies"
 					class="accordion-content"
