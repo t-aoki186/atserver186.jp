@@ -8,20 +8,29 @@
 
 <main>
 	<section class="top-section"></section>
+
 	<section class="container mx-auto p-5 md:p-0">
 		<h1 class="my-10 text-3xl">・お知らせ</h1>
 		<hr class="main-hr" />
 		<NewsList posts={data.posts} />
-		<a href={resolve('/news')} class="link-main my-8">お知らせ一覧を見る</a>
+		<a href={resolve('/news')} class="link-main mb-10">
+			<div class="link-main-underline">
+				<span>お知らせ一覧を確認する</span>
+				<i class="fa-solid fa-arrow-right-long"></i>
+			</div>
+		</a>
 	</section>
+
 	<section class="container mx-auto p-5 md:p-0">
 		<h1 class="my-10 text-3xl">・ツール</h1>
 		<hr class="main-hr" />
 	</section>
+
 	<section class="container mx-auto p-5 md:p-0">
 		<h1 class="my-10 text-3xl">・サービス</h1>
 		<hr class="main-hr" />
 	</section>
+
 	<section class="container mx-auto p-5 md:p-0">
 		<h1 class="my-10 text-3xl">・このサイトについて</h1>
 
