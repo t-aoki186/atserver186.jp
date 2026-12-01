@@ -1,5 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import NewsList from '#lib/components/NewsList.svelte';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 </script>
 
 <main>
@@ -7,6 +11,8 @@
 	<section class="container mx-auto p-5 md:p-0">
 		<h1 class="my-10 text-3xl">・お知らせ</h1>
 		<hr class="main-hr" />
+		<NewsList posts={data.posts} />
+		<a href={resolve('/news')} class="link-main my-8">お知らせ一覧を見る</a>
 	</section>
 	<section class="container mx-auto p-5 md:p-0">
 		<h1 class="my-10 text-3xl">・ツール</h1>
@@ -29,7 +35,7 @@
 					何か問題が発生した場合や質問がある場合は、お問い合わせフォームからご連絡ください。
 				</p>
 			</div>
-			<div class="flex rounded-2xl bg-white py-10 mt-5 md:mt-0">
+			<div class="mt-5 flex rounded-2xl bg-white py-10 md:mt-0">
 				<img
 					src="https://pic.atserver186.jp/img/atserver/root/alft_h.png"
 					alt="ATSERVERロゴ"
