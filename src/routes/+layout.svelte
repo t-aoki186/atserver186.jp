@@ -25,29 +25,29 @@
 	];
 
 	const socialLinks = [
-		{ href: resolve('/'), label: 'X(旧Twitter)', iconcat: 'fa-brands', icon: 'fa-x-twitter' },
+		{ href: 'https://x.com/t_aoki186/', label: 'X(旧Twitter)', iconcat: 'fa-brands', icon: 'fa-x-twitter' },
 		{
-			href: resolve('/services'),
+			href: 'https://misskey.io/@t_aoki186/',
 			label: 'Misskey.io',
 			iconcat: 'custom-icon',
 			icon: 'social-misskey-mi'
 		},
-		{ href: resolve('/tools'), label: 'Github', iconcat: 'fa-brands', icon: 'fa-github' },
-		{ href: resolve('/donwloads'), label: 'Gitlab(ats)', iconcat: 'fa-brands', icon: 'fa-gitlab' }
+		{ href: 'https://github.com/t-aoki186/', label: 'Github', iconcat: 'fa-brands', icon: 'fa-github' },
+		{ href: 'https://gitlab.atserver186.jp/t-aoki186/', label: 'Gitlab(ats)', iconcat: 'fa-brands', icon: 'fa-gitlab' }
 	];
 
 	const infoMenuLinks = [
-		{ href: resolve('/'), label: 'infoA' },
-		{ href: resolve('/'), label: 'infoB' },
-		{ href: resolve('/'), label: 'infoC' },
-		{ href: resolve('/'), label: 'infoD' }
+		{ href: resolve('/'), label: 'About' },
+		{ href: resolve('/'), label: 'News' },
+		{ href: resolve('/'), label: 'Status' },
+		{ href: resolve('/'), label: 'Help' }
 	];
 
 	const policiesMenuLinks = [
-		{ href: resolve('/'), label: 'poliA' },
-		{ href: resolve('/'), label: 'poliB' },
-		{ href: resolve('/'), label: 'poliC' },
-		{ href: resolve('/'), label: 'poliD' }
+		{ href: resolve('/'), label: 'Policies' },
+		{ href: resolve('/'), label: 'Privacy' },
+		{ href: resolve('/'), label: 'Cookie Settings' },
+		{ href: resolve('/'), label: 'Licenses' }
 	];
 
 	afterNavigate(() => (openedHeader = false));
@@ -186,7 +186,7 @@
 				<ul class="my-4 flex gap-4">
 					{#each socialLinks as link (link)}
 						<li>
-							<a href={link.href} title={link.label}>
+							<a href={link.href} title={link.label} target="_blank">
 								<i class={`${link.iconcat} ${link.icon} text-2xl text-white`} aria-hidden="true"
 								></i>
 							</a>
@@ -270,7 +270,7 @@
 			<ul class="my-4 flex gap-4">
 				{#each socialLinks as link (link)}
 					<li>
-						<a href={link.href} title={link.label}>
+						<a href={link.href} title={link.label} target="_blank">
 							<i class={`${link.iconcat} ${link.icon} text-2xl text-white`} aria-hidden="true"></i>
 						</a>
 					</li>
