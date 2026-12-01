@@ -19,5 +19,10 @@
 			<data.content />
 		</div>
 	</article>
-	<a href={resolve('/news')} class="link-main mt-12">お知らせ一覧に戻る</a>
+	<a href={resolve('/news')} class="link-main mb-10">
+		<div class="link-main-underline">
+			<span>お知らせ一覧に戻る</span>
+			<i class="fa-solid fa-arrow-right-long"></i>
+		</div>
+	</a>
 </main>
