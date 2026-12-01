@@ -1,4 +1,15 @@
-import { getNews } from '#lib/news.js';
-import type { PageServerLoad } from './$types';
+/*
+import { fetchNews } from '$lib/server/getjson/news';
 
-export const load: PageServerLoad = async () => ({ posts: await getNews() });
+export async function load() {
+	const news = await fetchNews();
+	return { news };
+}
+*/
+
+import { getAllPosts } from '$lib/news';
+
+export async function load() {
+	const posts = await getAllPosts();
+	return { posts };
+}

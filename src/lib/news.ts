@@ -1,45 +1,55 @@
-import type { Component } from 'svelte';
+import fm from 'front-matter';
+import type { Post, FrontMatter } from '$lib/types';
 
-export interface PostMeta {
-	title: string;
-	date: string;
-}
+let getAllPostsCache: Post[] | null = null;
 
-interface PostModule {
-	metadata: PostMeta;
-	default: Component;
-}
+export async function getAllPosts(): Promise<Post[]> {
+	// クライアントサイドでは空配列
+	if (typeof window !== 'undefined') {
+		return [];
+	}
 
-export interface NewsPost extends PostMeta {
-	slug: string;
-}
+	if (getAllPostsCache) {
+		return getAllPostsCache;
+	}
 
-const modules = import.meta.glob<PostModule>(['/src/posts/*.svx', '/src/posts/*.md']);
-const posts = new Map<string, () => Promise<PostModule>>();
+	const postsModules = import.meta.glob('/static/news/*.md', {
+		eager: true,
+		query: '?raw',
+		import: 'default'
+	});
 
-for (const [path, importer] of Object.entries(modules)) {
-	const slug = path.slice('/src/posts/'.length).replace(/\.(svx|md)$/, '');
-	if (posts.has(slug)) throw new Error(`お知らせのファイル名が重複しています: ${slug}`);
-	posts.set(slug, importer);
-}
+	const posts = Object.entries(postsModules)
+		.map(([path, rawContent]) => {
+			const { attributes, body } = fm<FrontMatter>(rawContent as string);
+			const slug = path.split('/').pop()?.replace('.md', '') || '';
 
-export function getPostSlugs(): string[] {
-	return [...posts.keys()];
-}
+			// attributesがundefinedでないことを確認
+			if (!attributes) {
+				console.error(`Frontmatter not found in ${path}`);
+				return null;
+			}
 
-export function getPost(slug: string) {
-	return posts.get(slug)?.();
-}
-
-export async function getNews(): Promise<NewsPost[]> {
-	const news = await Promise.all(
-		[...posts].map(async ([slug, importer]) => {
-			const { metadata } = await importer();
-			return { slug, title: metadata.title, date: metadata.date };
+			return {
+				slug,
+				title: attributes.title,
+				author: attributes.author,
+				category: attributes.category,
+				date: attributes.date,
+				thumbnail: attributes.thumbnail,
+				edited: attributes.edited,
+				content: body
+			} as Post;
 		})
-	);
+		.filter((post): post is Post => post !== null) // nullを除去
+		.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-	return news.sort(
-		(a, b) => Date.parse(b.date) - Date.parse(a.date) || a.slug.localeCompare(b.slug)
-	);
+	getAllPostsCache = posts;
+	return posts;
+}
+
+// 個別記事を取得する関数
+export async function getPostBySlug(slug: string): Promise<Post | undefined> {
+	const posts = await getAllPosts();
+	return posts.find((post) => post.slug === slug);
 }

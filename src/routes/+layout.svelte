@@ -1,312 +1,673 @@
 <script lang="ts">
-	import './layout.css';
-	import './custom-icon.css';
-	import favicon from '#lib/assets/favicon.ico';
-	import type { LayoutProps } from './$types';
-	import { resolve } from '$app/paths';
-	import { afterNavigate } from '$app/navigation';
+	import { beforeNavigate, afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
+	import { fade } from 'svelte/transition';
+	/*ローディング*/
+	import { isVisible } from '$lib/stores/loader';
+	import Loading from '$lib/components/Loading.svelte';
+	/*独自スタイル*/
+	import './layout.css';
+	import './icon.css';
+	/*NProgress*/
+	import NProgress from 'nprogress';
+	import 'nprogress/nprogress.css';
+	/*Swiper*/
+	import 'swiper/css';
+	/*favicon*/
+	import favicon from '$lib/assets/favicon.png';
+	/*SEO*/
+	import { page } from '$app/stores';
+	/*モーダル*/
+	import Modal from '$lib/components/Modal.svelte';
+	/*共通パーツ表示・非表示切り替え*/
+	import { navState } from '$lib/stores/navState.svelte.js';
 
-	let scrolled = $state(false);
-
-	let { children }: LayoutProps = $props();
-
-	let openedHeader = $state(false);
-	let openedFooterInfo = $state(false);
-	let openedFooterPolicies = $state(false);
-	let menuButton: HTMLButtonElement;
-
-	const mobileLinks = [
-		{ href: resolve('/'), label: 'ホーム', icon: 'fa-house' },
-		{ href: resolve('/services'), label: 'サービス', icon: 'fa-gears' },
-		{ href: resolve('/tools'), label: 'ツール', icon: 'fa-toolbox' },
-		{ href: resolve('/donwloads'), label: 'ダウンロード', icon: 'fa-download' },
-		{ href: resolve('/contact'), label: 'お問い合わせ', icon: 'fa-envelope' }
-	];
-
-	const socialLinks = [
-		{
-			href: 'https://x.com/t_aoki186/',
-			label: 'X(旧Twitter)',
-			iconcat: 'fa-brands',
-			icon: 'fa-x-twitter'
-		},
-		{
-			href: 'https://misskey.io/@t_aoki186/',
-			label: 'Misskey.io',
-			iconcat: 'custom-icon',
-			icon: 'social-misskey-mi'
-		},
-		{
-			href: 'https://github.com/t-aoki186/',
-			label: 'Github',
-			iconcat: 'fa-brands',
-			icon: 'fa-github'
-		},
-		{
-			href: 'https://gitlab.atserver186.jp/t-aoki186/',
-			label: 'Gitlab(ats)',
-			iconcat: 'fa-brands',
-			icon: 'fa-gitlab'
-		}
-	];
-
-	const infoMenuLinks = [
-		{ href: resolve('/'), label: 'About' },
-		{ href: resolve('/news'), label: 'News' },
-		{ href: resolve('/'), label: 'Status' },
-		{ href: resolve('/'), label: 'Help' }
-	];
-
-	const policiesMenuLinks = [
-		{ href: resolve('/'), label: 'Policies' },
-		{ href: resolve('/'), label: 'Privacy' },
-		{ href: resolve('/'), label: 'Cookie Settings' },
-		{ href: resolve('/'), label: 'Licenses' }
-	];
-
-	afterNavigate(() => (openedHeader = false));
-
-	onMount(() => {
-		scrolled = window.scrollY > 50;
-		const desktop = window.matchMedia('(min-width: 40rem)');
-		const closeOnDesktop = () => {
-			if (desktop.matches) openedHeader = false;
-		};
-		desktop.addEventListener('change', closeOnDesktop);
-		return () => desktop.removeEventListener('change', closeOnDesktop);
+	/*NProgressの設定*/
+	beforeNavigate(() => {
+		NProgress.start();
+	});
+	afterNavigate(() => {
+		NProgress.done();
+		// ページ遷移時にメニューを閉じる
+		open = false;
+		otherOpen = false;
 	});
 
-	function openHeader() {
-		openedHeader = !openedHeader;
+	//export
+	let { data, children } = $props();
+
+	//ハンバーガーメニュー
+	let open = $state(false);
+	let isOtherClosing = $state(false);
+	let otherOpen = $state(false);
+	let pendingOpen = false;
+
+	function closeOther(goBackToMenu: boolean = false) {
+		if (goBackToMenu) pendingOpen = true;
+		otherOpen = false;
 	}
 
-	function handleKeydown(event: KeyboardEvent) {
-		if (event.key === 'Escape' && openedHeader) {
-			openedHeader = false;
-			menuButton?.focus();
+	//100pxスクロールでヘッダーの表示を変更
+	let scrolled = $state(false);
+
+	/*動的クラス*/
+	//ヘッダー
+	const headerClass = $derived(
+		`fixed top-0 right-0 left-0 z-20 border border-black/10 bg-white/80 backdrop-blur-md transition-all duration-500 overflow-hidden` +
+			(scrolled ? ' scroll-nav' : '') +
+			(otherOpen
+				? ' max-h-[100vh] rounded-b-[1.0rem]'
+				: open
+					? ' max-h-[400px] rounded-b-[1.0rem]'
+					: ' max-h-[56px]')
+	);
+
+	onMount(() => {
+		const handleScroll = () => {
+			scrolled = window.scrollY > 100;
+		};
+		window.addEventListener('scroll', handleScroll);
+		return () => window.removeEventListener('scroll', handleScroll);
+	});
+
+	/*s:モーダル*/
+	let showModal = $state(false);
+	let modalType = $state('');
+
+	function openModal(type: string) {
+		showModal = true;
+		modalType = type;
+	}
+	/*e:モーダル*/
+	//
+	onMount(() => {
+		const handleKeydown = (event: KeyboardEvent) => {
+			// Ctrl + K (または Cmd + K) を判定
+			if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+				event.preventDefault(); // ブラウザのデフォルト挙動を無効化
+				openModal('a');
+			}
+		};
+
+		window.addEventListener('keydown', handleKeydown);
+
+		// クリーンアップ関数
+		return () => {
+			window.removeEventListener('keydown', handleKeydown);
+		};
+	});
+
+	/*ローディングアニメーション*/
+	onMount(() => {
+		// localStorage をチェック
+		const alreadySeen = localStorage.getItem('hasSeenIntro');
+
+		if (!alreadySeen) {
+			//初回アクセスの場合
+			isVisible.set(true);
+
+			//動画を視聴済みのフラグを追加
+			localStorage.setItem('hasSeenIntro', 'true');
+
+			//動画の長さに合わせて自動で消す（動画のendedイベントを使わない場合の保険）
+			setTimeout(() => {
+				isVisible.set(false);
+			}, 5000);
 		}
-	}
+	});
 </script>
-
-<svelte:window onscroll={() => (scrolled = window.scrollY > 50)} onkeydown={handleKeydown} />
 
 <svelte:head>
 	<link rel="stylesheet" href="https://cdn.atserver186.jp/libs/fontawesome/css/all.min.css" />
 	<link rel="icon" href={favicon} />
+	<!--s:SEO-->
+	<!--各ページでheadに内容がなければ以下の内容が表示される-->
+	<title>ATSERVER</title>
+	<meta
+		name="description"
+		content="ATSERVERは様々なWebサービスを提供するサイトです。自作SNS・リンク共有サービス・掲示板・ブログ・その他ツールなどのWebサービスを展開しています。"
+	/>
+	<meta
+		name="keywords"
+		content="自宅鯖,自宅サーバー,Server,homeserver,ブログ,電子工作,dev,時計,リンク共有サービス,ATSLink,メモ帳,wiki,SNS,atserver,えーてぃーさーばー,ATS,ATSocial,Commina, 自作SNS, ATSERVER, 投稿, ミニゲーム, Webサービス"
+	/>
+	<meta property="og:site_name" content="ATSERVER" />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://atserver186.jp/ogp.png" />
+	<meta property="og:title" content="ATSERVER" />
+	<link rel="canonical" href={$page.url.href} />
+	<meta property="og:url" content={$page.url.href} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@ATSERVER186" />
+	<!--e:SEO-->
 </svelte:head>
 
-<header class="site-header" class:scrolled class:openedHeader>
-	<div class="header-toolbar">
-		<a href={resolve('/')} title="ホーム" class="flex">
-			<img
-				src="https://pic.atserver186.jp/img/atserver/root/alft.png"
-				alt="ATSERVER Logo"
-				class="my-auto hidden h-4 w-auto md:flex"
+<Modal bind:showModal>
+	{#if modalType === 'a'}
+		<form class="s-search-form mb-4" action="/search/" method="GET">
+			<input
+				class="s-search-input"
+				type="text"
+				id="searchTerm"
+				name="search"
+				placeholder="検索..."
 			/>
-			<img
-				src="https://pic.atserver186.jp/img/atserver/root/ats_logo.webp"
-				alt="ATSERVER Logo"
-				class="my-auto flex h-10 w-10 md:hidden"
-			/>
-			<!--<p class="text-bace header-logo-txt my-auto ml-2 font-bold">ATSERVER</p>-->
-		</a>
-
-		<nav aria-label="メインナビゲーション" class="my-auto ml-auto hidden sm:flex">
-			<ul class="flex gap-4">
-				<li>
-					<button
-						type="button"
-						class="cursor-pointer rounded-sm px-1 py-0.5 text-xs sm:border sm:bg-gray-300/40"
-					>
-						<div class="hidden sm:flex">
-							<kbd><i class="fa-solid fa-magnifying-glass"></i>Ctrl&plus;k</kbd>
-						</div>
-						<div class="flex sm:hidden">
-							<i class="fa-solid fa-magnifying-glass"></i>
-						</div>
-					</button>
-				</li>
-				{#each mobileLinks as link (link.href)}
-					<li>
-						<a href={link.href} onclick={() => (openedHeader = false)} class="text-xs">
-							{link.label}
-						</a>
-					</li>
-				{/each}
-				<li>
-					<span>|</span>
-				</li>
-				<li>
-					<a href={resolve('/')} class="text-xs" title="ソースコード"
-						><i class="fa-solid fa-code"></i></a
-					>
-				</li>
-				<li>
-					<a href={resolve('/')} class="text-xs" title="オープンソースライセンス"
-						><i class="fa-regular fa-file-lines"></i></a
-					>
-				</li>
-			</ul>
-		</nav>
-		<div class="ml-auto flex items-center gap-1 sm:hidden">
-			<button type="button" class="header-icon-button" aria-label="検索">
-				<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-			</button>
-			<button
-				type="button"
-				bind:this={menuButton}
-				onclick={openHeader}
-				class="header-icon-button menu-toggle"
-				aria-label={openedHeader ? 'メニューを閉じる' : 'メニューを開く'}
-				aria-expanded={openedHeader}
-				aria-controls="mobile-navigation"
+			<button class="m-search-button" type="submit" title="検索する"
+				><i class="fas fa-search"></i></button
 			>
-				<span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-			</button>
-		</div>
-	</div>
-	<div class="mobile-menu" inert={!openedHeader} aria-hidden={!openedHeader}>
-		<div class="mobile-menu-clip">
-			<nav id="mobile-navigation" aria-label="モバイルナビゲーション">
-				<ul>
-					{#each mobileLinks as link, index (link.href)}
-						<li style={`--menu-item-index: ${index}`}>
-							<a href={link.href} onclick={() => (openedHeader = false)}>
-								<i class={`fa-solid ${link.icon}`} aria-hidden="true"></i>
-								<span>{link.label}</span>
-							</a>
-						</li>
-					{/each}
+		</form>
+		<p class="mt-4 text-lg">現在検索機能は実装されていません。</p>
+	{:else if modalType === 'b'}{/if}
+</Modal>
+
+{#if $isVisible}
+	<Loading />
+{/if}
+
+{#if navState.visible}
+	<header class={headerClass}>
+		<div class="flex items-center justify-between px-2 py-2">
+			<!--s:ロゴ-->
+			<a href="/" class="flex shrink-0 whitespace-nowrap transition">
+				<img src={data.logo} alt="" class="h-10 w-auto rounded-xl" />
+			</a>
+			<!--e:ロゴ-->
+			<!---->
+			<div class="flex items-center md:hidden">
+				<!--s:スマホ用検索ボタン-->
+				<button
+					onclick={() => openModal('a')}
+					type="button"
+					title="検索する"
+					class="mr-4 cursor-pointer text-sm"><i class="fa-solid fa-magnifying-glass"></i></button
+				>
+				<!--e:スマホ用検索ボタン-->
+				<!---->
+				<!--s:スマホ用ハンバーガー / その他メニュー閉じる-->
+				<div class="grid">
+					{#if !otherOpen}
+						<button
+							class="col-start-1 row-start-1 flex cursor-pointer flex-col gap-1.5"
+							transition:fade={{ duration: 300 }}
+							onclick={() => (open = !open)}
+							title="メニュー"
+						>
+							<div class="flex h-10 w-9 cursor-pointer flex-col items-center justify-center">
+								<input class="peer hidden" type="checkbox" checked={open} />
+								<div
+									class="header-hamburger h-0.5 w-[50%] origin-left translate-y-[0.45rem] rounded-sm bg-black transition-all duration-300 peer-checked:-rotate-45"
+								></div>
+								<div
+									class="header-hamburger h-0.5 w-[50%] origin-center rounded-md bg-black transition-all duration-300 peer-checked:hidden"
+								></div>
+								<div
+									class="header-hamburger h-0.5 w-[50%] origin-left -translate-y-[0.45rem] rounded-md bg-black transition-all duration-300 peer-checked:rotate-45"
+								></div>
+							</div>
+						</button>
+					{/if}
+
+					{#if otherOpen}
+						<button
+							class="col-start-1 row-start-1 flex cursor-pointer flex-col gap-1.5"
+							transition:fade={{ duration: 300 }}
+							onclick={() => closeOther(open)}
+							title="メニュー"
+						>
+							<div class="flex h-10 w-9 cursor-pointer flex-col items-center justify-center">
+								<i class="fa-solid fa-angle-left other-close-ico"></i>
+							</div>
+						</button>
+					{/if}
+				</div>
+				<!--s:スマホ用ハンバーガー / その他メニュー閉じる-->
+			</div>
+			<!---->
+			<!--s:PC用メニュー-->
+			<nav class="hidden md:flex">
+				<ul class="flex items-center gap-5 whitespace-nowrap transition">
+					<li>
+						<button
+							onclick={() => openModal('a')}
+							type="button"
+							class="header-text header-search-btn ml-3 text-xs tracking-wider transition"
+							><i class="fa-solid fa-magnifying-glass mr-1"></i><kbd>Ctrl&nbsp;K</kbd></button
+						>
+					</li>
+					<li>
+						<a href="/service" class="header-text ml-3 text-xs tracking-wider transition"
+							>サービス</a
+						>
+					</li>
+					<li>
+						<a href="/software" class="header-text ml-3 text-xs tracking-wider transition"
+							>ソフトウェア</a
+						>
+					</li>
+					<li>
+						<a href="/contact" class="header-text ml-3 text-xs tracking-wider transition"
+							>お問い合わせ</a
+						>
+					</li>
+					<li class="mr-6">
+						<button
+							class="header-text ml-3 cursor-pointer text-xs tracking-wider transition"
+							onclick={() => (otherOpen = !otherOpen)}>その他</button
+						>
+					</li>
 				</ul>
 			</nav>
-			<hr class="main-hr" />
-			<div class="flex mx-4 mt-2">
-				{#each socialLinks as link (link)}
-					<li class="list-none">
-						<a href={link.href} title={link.label} target="_blank">
-							<i class={`${link.iconcat} ${link.icon} text-2xl text-black`} aria-hidden="true"></i>
-						</a>
-					</li>
-				{/each}
-			</div>
+			<!--e:PC用メニュー-->
 		</div>
-	</div>
-</header>
 
-<section class="min-h-screen">
-	{@render children()}
-</section>
-
-<footer class="footer-bg-color p-5 md:p-15">
-	<div class="mb-5 hidden md:grid md:grid-cols-3 md:gap-4">
-		<div class="">
-			<img
-				src="https://pic.atserver186.jp/img/atserver/root/ats_logo.webp"
-				alt="ATSERVER Logo"
-				class="mb-4 w-[15%]"
-			/>
-			<div>
-				<p class="text-lg text-white">Social</p>
-				<ul class="my-4 flex gap-4">
-					{#each socialLinks as link (link)}
-						<li>
-							<a href={link.href} title={link.label} target="_blank">
-								<i class={`${link.iconcat} ${link.icon} text-2xl text-white`} aria-hidden="true"
-								></i>
-							</a>
-						</li>
-					{/each}
-				</ul>
-			</div>
-		</div>
-		<div class="">
-			<p class="text-lg text-white">Information</p>
-			<ul class="mt-2">
-				{#each infoMenuLinks as link (link)}
-					<li><a href={link.href} class="text-white">{link.label}</a></li>
-				{/each}
-			</ul>
-		</div>
-		<div class="">
-			<p class="text-lg text-white">Policies</p>
-			<ul class="mt-2">
-				{#each policiesMenuLinks as link (link)}
-					<li><a href={link.href} class="text-white">{link.label}</a></li>
-				{/each}
-			</ul>
-		</div>
-	</div>
-	<!--e: pc-footer-->
-	<!---->
-	<!--s: sp-footer-->
-	<div class="md:hidden">
-		<div class="mb-8">
-			<p class="text-lg text-white">Menu</p>
-			<div class="accordion-003" class:expanded={openedFooterInfo}>
-				<button
-					type="button"
-					class="accordion-trigger py-4"
-					aria-expanded={openedFooterInfo}
-					aria-controls="footer-information"
-					onclick={() => (openedFooterInfo = !openedFooterInfo)}>Information</button
-				>
-				<div
-					id="footer-information"
-					class="accordion-content"
-					inert={!openedFooterInfo}
-					aria-hidden={!openedFooterInfo}
-				>
-					<div class="accordion-clip">
-						<ul class="pb-4">
-							{#each infoMenuLinks as link (link)}
-								<li><a href={link.href} class="text-white">{link.label}</a></li>
-							{/each}
-						</ul>
-					</div>
-				</div>
-			</div>
-			<div class="accordion-003" class:expanded={openedFooterPolicies}>
-				<button
-					type="button"
-					class="accordion-trigger py-4"
-					aria-expanded={openedFooterPolicies}
-					aria-controls="footer-policies"
-					onclick={() => (openedFooterPolicies = !openedFooterPolicies)}>Policies</button
-				>
-				<div
-					id="footer-policies"
-					class="accordion-content"
-					inert={!openedFooterPolicies}
-					aria-hidden={!openedFooterPolicies}
-				>
-					<div class="accordion-clip">
-						<ul class="pb-4">
-							{#each policiesMenuLinks as link (link)}
-								<li><a href={link.href} class="text-white">{link.label}</a></li>
-							{/each}
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div>
-			<p class="text-lg text-white">Social</p>
-			<ul class="my-4 flex gap-4">
-				{#each socialLinks as link (link)}
+		<!--スマホ用メニュー-->
+		{#if !otherOpen && !isOtherClosing}
+			<nav class="px-6 pt-6 pb-6 md:hidden">
+				<ul class="flex flex-col gap-4 text-sm tracking-wide">
 					<li>
-						<a href={link.href} title={link.label} target="_blank">
-							<i class={`${link.iconcat} ${link.icon} text-2xl text-white`} aria-hidden="true"></i>
-						</a>
+						<a href="/" class="header-text"><i class="fa-solid fa-house mr-1 text-xs"></i>ホーム</a>
 					</li>
-				{/each}
-			</ul>
+					<li>
+						<a href="/service" class="header-text"
+							><i class="fa-solid fa-gears mr-1 text-xs"></i>サービス</a
+						>
+					</li>
+					<li>
+						<a href="/software" class="header-text"
+							><i class="fa-solid fa-window-maximize mr-1 text-xs"></i>ソフトウェア</a
+						>
+					</li>
+					<li>
+						<a href="/contact" class="header-text"
+							><i class="fa-solid fa-envelope mr-1 text-xs"></i>お問い合わせ</a
+						>
+					</li>
+					<li>
+						<button class="header-text" onclick={() => (otherOpen = !otherOpen)}
+							><i class="fa-solid fa-ellipsis mr-1 text-xs"></i>その他</button
+						>
+					</li>
+				</ul>
+			</nav>
+		{/if}
+
+		{#if otherOpen}
+			<nav
+				class="overflow-auto p-6"
+				transition:fade={{ duration: 500 }}
+				onoutrostart={() => (isOtherClosing = true)}
+				onoutroend={() => {
+					isOtherClosing = false;
+					if (pendingOpen) {
+						open = true;
+						pendingOpen = false;
+					}
+				}}
+			>
+				<ul class="flex flex-col gap-4 text-sm tracking-wide">
+					<li>
+						<a href="/about" class="header-text"
+							><i class="fa-solid fa-circle-info mr-1 text-xs"></i>当サイトについて</a
+						>
+					</li>
+					<li>
+						<a href="/site/terms" class="header-text"
+							><i class="fa-regular fa-file-lines mr-1 text-xs"></i>利用規約</a
+						>
+					</li>
+					<li>
+						<a href="/site/privacy" class="header-text"
+							><i class="fa-regular fa-file-lines mr-1 text-xs"></i>プライバシーポリシー</a
+						>
+					</li>
+					<li>
+						<a href="/news" class="header-text"
+							><i class="fa-regular fa-newspaper mr-1 text-xs"></i>お知らせ</a
+						>
+					</li>
+					<li>
+						<a href="/contact" class="header-text"
+							><i class="fa-solid fa-envelope mr-1 text-xs"></i>お問い合わせ</a
+						>
+					</li>
+					<li>
+						<a href="/site/oss" class="header-text"
+							><i class="fa-solid fa-rectangle-list mr-1 text-xs"></i>オープンソースライセンス</a
+						>
+					</li>
+					<li>
+						<a href="/site/saucecode" class="header-text"
+							><i class="fa-solid fa-code mr-1 text-xs"></i>ソースコード</a
+						>
+					</li>
+					<li>
+						<a href="/site/sitemap" class="header-text"
+							><i class="fa-solid fa-sitemap mr-1 text-xs"></i>サイトマップ</a
+						>
+					</li>
+					<li>
+						<a href="/site/links" class="header-text"
+							><i class="fa-solid fa-arrow-up-right-from-square mr-1 text-xs"></i>各種SNS / リンク</a
+						>
+					</li>
+					<hr class="main-hr" />
+					<button class="header-text" onclick={() => closeOther(open)}>
+						<i class="fa-solid fa-angle-left mr-1 text-xs"></i>
+						{#if open}メニューに戻る{/if}
+						{#if !open}閉じる{/if}
+					</button>
+				</ul>
+			</nav>
+		{/if}
+	</header>
+{/if}
+
+{@render children()}
+
+{#if navState.visible}
+	<!--フッター-->
+	<footer class="footer m-0 w-full">
+		<div class="container">
+			<div class="hidden md:flex">
+				<div class="footer-top-content">
+					<!-- フッターの左側コンテンツ -->
+					<div class="footer-flex-content">
+						<div class="footer-logo">
+							<a href="/">
+								<img src={data.logo_2} alt={data.logo_alt} class="h-auto w-15 rounded-xl" />
+							</a>
+						</div>
+					</div>
+
+					<!-- フッターの右側コンテンツ -->
+					<div class="footer-flex-content">
+						<h4>ご案内</h4>
+						<ul>
+							<li>
+								<a href="/service">
+									<span>webサービス</span>
+								</a>
+							</li>
+							<li>
+								<a href="/software">
+									<span>ソフトウェア</span>
+								</a>
+							</li>
+							<li>
+								<a href="/service/api">
+									<span>APIドキュメント</span>
+								</a>
+							</li>
+							<li>
+								<a href="/works">
+									<span>開発を担当したもの</span>
+								</a>
+							</li>
+							<li>
+								<a href="https://dev.atserver186.jp/services/" target="_blank">
+									<span>関連サービス一覧</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+					<div class="footer-flex-content">
+						<h4>当サイトについて</h4>
+						<ul>
+							<li>
+								<a href="/about">
+									<span>当サイトについて</span>
+								</a>
+							</li>
+							<li>
+								<a href="/site/terms">
+									<span>利用規約</span>
+								</a>
+							</li>
+							<li>
+								<a href="/site/privacy">
+									<span>プライバシーポリシー</span>
+								</a>
+							</li>
+							<li>
+								<a href="/news">
+									<span>お知らせ</span>
+								</a>
+							</li>
+							<li>
+								<a href="/contact">
+									<span>お問い合わせ</span>
+								</a>
+							</li>
+							<li>
+								<a href="/site/oss">
+									<span>オープンソースライセンス</span>
+								</a>
+							</li>
+							<li>
+								<a href="/site/saucecode">
+									<span>ソースコード</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+					<div class="footer-flex-content">
+						<h4>各種SNS / リンク</h4>
+						<ul>
+							<li>
+								<a href="https://x.com/t_aoki186" target="_blank">
+									<i class="fa-brands fa-x-twitter mr-1 text-xs"></i>
+									<span>X(Twitter)</span>
+								</a>
+							</li>
+							<li>
+								<a href="https://misskey.io/@t_aoki186" target="_blank">
+									<i class="tf26-icon-material icon-misskey-mi mr-1 text-xs"></i>
+									<span>Misskey.io</span>
+								</a>
+							</li>
+							<li>
+								<p class="text-gray-500">
+									<i class="tf26-icon-material icon-misskey-mi mr-1 text-xs"></i>
+									<span>あっとみすき(準備中)</span>
+								</p>
+								<!--
+						<a href="https://mi.atserver186.jp/t-aoki186" target="_blank">
+							<i class="tf26-icon-material icon-misskey-mi mr-1 text-xs"></i>
+							<span>あっとみすき</span>
+						</a>
+						-->
+							</li>
+							<li>
+								<a href="https://github.com/t-aoki186" target="_blank">
+									<i class="fa-brands fa-github mr-1 text-xs"></i>
+									<span>Github</span>
+								</a>
+							</li>
+							<li>
+								<a href="https://gitlab.atserver186.jp/t-aoki186" target="_blank">
+									<i class="fa-brands fa-gitlab mr-1 text-xs"></i>
+									<span>Gitlab</span>
+								</a>
+							</li>
+							<li>
+								<a href="/site/mulinks">
+									<i class="fa-solid fa-arrow-up-right-from-square mr-1 text-xs"></i>
+									<span>相互リンク</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<!--s:モバイル表示用-->
+			<div class="flex w-full flex-col p-1 md:hidden">
+				<!--s:ロゴ・住所-->
+				<div class="flex flex-col items-center justify-center gap-4">
+					<a href="/">
+						<img src={data.logo_2} alt={data.logo_alt} class="mt-4 h-auto w-20 rounded-xl" />
+					</a>
+				</div>
+				<!--s:ロゴ・住所-->
+				<!---->
+				<!--s:アコーディオン-->
+				<div class="mt-8">
+					<details class="accordion-main mb-4 min-w-full">
+						<summary class="font-bold">ご案内</summary>
+						<ul class="pt-2 pl-2">
+							<li>
+								<a href="/service">
+									<span>webサービス</span>
+								</a>
+							</li>
+							<li>
+								<a href="/software">
+									<span>ソフトウェア</span>
+								</a>
+							</li>
+							<li>
+								<a href="/service/api">
+									<span>APIドキュメント</span>
+								</a>
+							</li>
+							<li>
+								<a href="/works">
+									<span>開発を担当したもの</span>
+								</a>
+							</li>
+							<li>
+								<a href="https://dev.atserver186.jp/services/" target="_blank">
+									<span>関連サービス一覧</span>
+								</a>
+							</li>
+						</ul>
+					</details>
+					<details class="accordion-main mb-4 min-w-full">
+						<summary class="font-bold">当サイトについて</summary>
+						<ul class="pt-2 pl-2">
+							<li>
+								<a href="/about">
+									<span>当サイトについて</span>
+								</a>
+							</li>
+							<li>
+								<a href="/site/terms">
+									<span>利用規約</span>
+								</a>
+							</li>
+							<li>
+								<a href="/site/privacy">
+									<span>プライバシーポリシー</span>
+								</a>
+							</li>
+							<li>
+								<a href="/news">
+									<span>お知らせ</span>
+								</a>
+							</li>
+							<li>
+								<a href="/contact">
+									<span>お問い合わせ</span>
+								</a>
+							</li>
+							<li>
+								<a href="/site/oss">
+									<span>オープンソースライセンス</span>
+								</a>
+							</li>
+							<li>
+								<a href="/site/saucecode">
+									<span>ソースコード</span>
+								</a>
+							</li>
+						</ul>
+					</details>
+					<details class="accordion-main min-w-full">
+						<summary class="font-bold">各種SNS / リンク</summary>
+						<ul class="pt-2 pl-2">
+							<li>
+								<a href="https://x.com/t_aoki186" target="_blank">
+									<i class="fa-brands fa-x-twitter mr-1 text-xs"></i>
+									<span>X(Twitter)</span>
+								</a>
+							</li>
+							<li>
+								<a href="https://misskey.io/@t_aoki186" target="_blank">
+									<i class="tf26-icon-material icon-misskey-mi mr-1 text-xs"></i>
+									<span>Misskey.io</span>
+								</a>
+							</li>
+							<li>
+								<p class="text-gray-500">
+									<i class="tf26-icon-material icon-misskey-mi mr-1 text-xs"></i>
+									<span>あっとみすき(準備中)</span>
+								</p>
+								<!--
+						<a href="https://mi.atserver186.jp/t-aoki186" target="_blank">
+							<i class="tf26-icon-material icon-misskey-mi mr-1 text-xs"></i>
+							<span>あっとみすき</span>
+						</a>
+						-->
+							</li>
+							<li>
+								<a href="https://github.com/t-aoki186" target="_blank">
+									<i class="fa-brands fa-github mr-1 text-xs"></i>
+									<span>Github</span>
+								</a>
+							</li>
+							<li>
+								<a href="https://gitlab.atserver186.jp/t-aoki186" target="_blank">
+									<i class="fa-brands fa-gitlab mr-1 text-xs"></i>
+									<span>Gitlab</span>
+								</a>
+							</li>
+							<li>
+								<a href="/site/mulinks">
+									<i class="fa-solid fa-arrow-up-right-from-square mr-1 text-xs"></i>
+									<span>相互リンク</span>
+								</a>
+							</li>
+						</ul>
+					</details>
+				</div>
+				<!--e:アコーディオン-->
+			</div>
+			<!--e:モバイル表示用-->
+			<!---->
+			<!--s:フッター最下部-->
+			<div class="footer-bottom-content mx-auto">
+				<br />
+				<hr class="sub-hr" />
+				<br />
+				<a href="/site/terms/" class="footer-link" style="margin-right: 10px;">サイトポリシー</a
+				><span class="footer-span">|</span>
+				<a
+					href="/site/privacypolicy/"
+					class="footer-link"
+					style="margin-right: 10px; margin-left: 10px;">プライバシーポリシー</a
+				><span class="footer-span">|</span>
+				<a href="/contact" class="footer-link" style="margin-left: 10px;">お問い合わせ</a>
+				<div class="mt-2 flex">
+					<p class="footer-text my-auto">&copy; 2026 ATSERVER. atserver186.jp</p>
+					<!--<span class="my-auto mx-2 text-white">|</span>-->
+					<div class="ml-auto">
+						<a
+							href="https://github.com/t-aoki186/atserver186.jp.git"
+							target="_blank"
+							class="rounded-sm bg-(--main-bg-color) p-0.5 text-xs tracking-wider transition"
+							style="border: 1px solid var(--main-text-color);"
+							><i class="fa-brands fa-github"></i><kbd>Sauce</kbd></a
+						>
+						<a
+							href="https://gitlab.atserver186.jp/t-aoki186/atserver186.jp.git"
+							target="_blank"
+							class="rounded-sm bg-(--main-bg-color) p-0.5 text-xs tracking-wider transition"
+							style="border: 1px solid var(--main-text-color);"
+							><i class="fa-brands fa-gitlab"></i><kbd>Sauce</kbd></a
+						>
+					</div>
+				</div>
+			</div>
+			<!--e:フッター最下部-->
 		</div>
-	</div>
-	<!--e: sp-footer-->
-	<img
-		src="https://pic.atserver186.jp/img/atserver/root/alft_h.svg"
-		class="mx-auto opacity-70 invert"
-		alt="ATSERVER"
-	/>
-</footer>
+	</footer>
+{/if}
