@@ -104,8 +104,27 @@
 					</div>
 				</div>
 			</a>
+			<!--e:ゆー-->
+			<!---->
+			<!--s:丼猫のウェブサイト-->
+			<a
+				href="https://donneko.net/"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="block rounded-lg border p-4 transition hover:bg-gray-100 dark:hover:bg-gray-300"
+			>
+				<div class="flex items-center justify-between">
+					<div class="flex items-center gap-3">
+						<img
+							src="https://donneko.net/banner.png"
+							class="w-full"
+							alt="丼猫のウェブサイト"
+						/>
+					</div>
+				</div>
+			</a>
+			<!--e:丼猫のウェブサイト-->
 		</div>
-		<!--e:ゆー-->
 	</section>
 </main>
 
