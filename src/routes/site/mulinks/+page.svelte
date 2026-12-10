@@ -124,6 +124,26 @@
 				</div>
 			</a>
 			<!--e:丼猫のウェブサイト-->
+
+			<!---->
+			<!--s:imoutoid informal archive-->
+			<a
+				href="https://www.imoutoid.net/"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="block rounded-lg border p-4 transition hover:bg-gray-100 dark:hover:bg-gray-300"
+			>
+				<div class="flex items-center justify-between">
+					<div class="flex items-center gap-3">
+						<img
+							src="https://yusei193.github.io/imoutoid-audio/links/banner.png"
+							class="w-full"
+							alt="imoutoid informal archive"
+						/>
+					</div>
+				</div>
+			</a>
+			<!--e:imoutoid informal archive-->
 		</div>
 	</section>
 </main>
