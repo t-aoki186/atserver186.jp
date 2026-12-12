@@ -1,11 +1,11 @@
 <script lang="ts">
 	const repoLinks = [
 		{
-			href: 'https://github.com/t-aoki186',
-			title: 'Title',
-			head: 'head',
+			href: 'https://github.com/t-aoki186/Clock_app_android',
+			title: 'Clock app (android)',
+			head: 'Android 5から動作する時計・天気アプリです。',
 			iconUrl: 'https://pic.atserver186.jp/img/atserver/root/ats_logo.webp',
-			category: 'test',
+			category: 'AndroidApp',
 			license: 'MIT License',
 			git: 'github'
 		}
