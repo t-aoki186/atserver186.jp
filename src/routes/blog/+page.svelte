@@ -14,7 +14,7 @@
 	<h1 class="mb-10 text-3xl">ブログ</h1>
 	<PostList
 		posts={data.posts}
-		postRoute="/blog/articles/[slug]"
+		postRoute="/blog/[slug]"
 		emptyMessage="現在、ブログ記事はありません。"
 	/>
 </main>
