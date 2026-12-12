@@ -1,4 +1,15 @@
-<script>
+<script lang="ts">
+	const repoLinks = [
+		{
+			href: 'https://github.com/t-aoki186',
+			title: 'Title',
+			head: 'head',
+			iconUrl: 'https://pic.atserver186.jp/img/atserver/root/ats_logo.webp',
+			category: 'test',
+			license: 'MIT License',
+			git: 'github'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -10,27 +21,31 @@
 	<h1 class="mb-10 text-3xl"><i class="fa-solid fa-download mr-2"></i>ダウンロード</h1>
 	<hr class="main-hr mb-5" />
 	<ul>
-		<li>
-			<a href="">
-				<div class="flex">
-					<div class="mr-4 rounded-2xl bg-gray-300 p-2">
-						<img
-							src="https://pic.atserver186.jp/img/atserver/root/ats_logo.webp"
-							alt="text"
-							class="h-15 w-15"
-						/>
-					</div>
-					<div class="flex flex-col">
-						<h1 class="text-xl">Title</h1>
-						<p>head</p>
-						<div class="flex gap-4">
-							<span class="text-xs">Category</span>
-							<span class="text-xs"><i class="fa-regular fa-file-lines mr-1"></i>License</span>
-                            <span class="text-xs"><i class="fa-brands fa-github"></i>Github</span>
+		{#each repoLinks as link (link)}
+			<li>
+				<a href={link.href} target="_blank">
+					<div class="flex">
+						<div class="mr-4 rounded-2xl bg-gray-300 p-2">
+							<img
+								src="{link.iconUrl}"
+								alt="text"
+								class="h-15 w-15"
+							/>
+						</div>
+						<div class="flex flex-col">
+							<h1 class="text-xl">{link.title}</h1>
+							<p>{link.head}</p>
+							<div class="flex gap-4">
+								<span class="text-xs">{link.category}</span>
+								<span class="text-xs"><i class="fa-regular fa-file-lines mr-1"></i>{link.license}</span>
+								<span class="text-xs"><i class="fa-brands fa-{link.git}"></i>{link.git}</span>
+							</div>
 						</div>
 					</div>
-				</div>
-			</a>
-		</li>
+				</a>
+			</li>
+		{/each}
 	</ul>
 </main>
+
+<!--### memo: +layout.svelteのsocialLinksと同様に書く。 -->
