@@ -54,6 +54,7 @@
 	const infoMenuLinks = [
 		{ href: resolve('/'), label: 'About' },
 		{ href: resolve('/news'), label: 'News' },
+		{ href: resolve('/blog'), label: 'Blog' },
 		{ href: resolve('/'), label: 'Status' },
 		{ href: resolve('/'), label: 'Help' }
 	];

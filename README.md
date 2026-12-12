@@ -47,11 +47,16 @@ pnpm dev
 
 ## 本番環境での動かし方
 
-### お知らせの投稿
+### お知らせとブログの投稿
 
-`src/posts/` に `.svx` または `.md` ファイルを追加します。ファイル名（拡張子を除く）が
-URL の末尾になり、例えば `src/posts/update.svx` は `/news/update` で表示されます。
-同じ名前の `.svx` と `.md` は併用しないでください。
+記事は `.svx` または `.md` で追加します。拡張子を除いたファイル名が URL の末尾（slug）になります。
+
+| 投稿先          | 一覧    | 記事の例                                   |
+| --------------- | ------- | ------------------------------------------ |
+| `src/posts/`    | `/news` | `src/posts/update.svx` → `/news/update`    |
+| `src/articles/` | `/blog` | `src/articles/update.svx` → `/blog/update` |
+
+同じ投稿先では slug が一意になるようにファイル名を付けてください。
 
 ```md
 ---
@@ -59,12 +64,34 @@ title: サイトを更新しました
 date: '2026-12-01'
 ---
 
-ここに Markdown でお知らせの本文を書きます。
+ここに Markdown で記事の本文を書きます。
 ```
 
 `title` と `date` は必須です。日付は引用符付きの `YYYY-MM-DD` 形式で指定します。
-一覧 (`/news`) は日付の新しい順、同日はファイル名順に表示し、トップページには最新5件を表示します。
-投稿の追加・変更後は再ビルドしてデプロイしてください。各記事のページも静的 HTML として出力されます。
+どちらの一覧も日付の新しい順、同日はファイル名順で表示します。トップページにはお知らせの最新5件を表示します。
+投稿の追加・変更後は再ビルドしてデプロイしてください。一覧と各記事が静的 HTML として出力されます。
+
+### 記事の一覧と個別ページを持つセクションを追加する
+
+例として `/guides` を追加します。
+
+1. `src/guides/` に上記の形式で `first.svx` を追加します。
+2. [`src/lib/blog.ts`](src/lib/blog.ts) を参考に `src/lib/guides.ts` を作ります。
+   `createPostCollection` にセクション名と
+   `import.meta.glob<PostModule>(['/src/guides/*.svx', '/src/guides/*.md'])` を渡し、
+   `getPost` と `getPostSlugs` に加え、`listPosts` を `getGuides` としてエクスポートします。
+3. [`src/routes/blog/`](src/routes/blog/) を手本に `src/routes/guides/` に以下のルートを作ります。
+
+   | ファイル              | 設定する内容                                                                                                                 |
+   | --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+   | `+page.server.ts`     | `getGuides()` の結果を `posts` として一覧に渡す                                                                              |
+   | `+page.svelte`        | セクション名と空の一覧に表示する文言を設定し、`PostList` に `postRoute="/guides/[slug]"` を渡す                              |
+   | `[slug]/+page.ts`     | `src/lib/guides.ts` の `getPostSlugs` を `entries` で使って静的生成する記事を列挙し、`getPost(params.slug)` で本文を取得する |
+   | `[slug]/+page.svelte` | ページタイトルを設定し、一覧に戻るリンクを `resolve('/guides')` にする                                                       |
+
+4. サイトのフッターから一覧に案内する場合は、[`src/routes/+layout.svelte`](src/routes/+layout.svelte) の
+   `infoMenuLinks` に `{ href: resolve('/guides'), label: 'Guides' }` を追加します。
+5. `pnpm check` と `pnpm build` を実行します。`pnpm preview` で `/guides` から `/guides/first` を開き、本文と一覧へ戻るリンクを確認します。
 
 ### ビルド
 

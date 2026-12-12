@@ -1,5 +1,5 @@
 <script lang="ts">
-	import NewsList from '#lib/components/NewsList.svelte';
+	import PostList from '#lib/components/PostList.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -23,5 +23,9 @@
 			></a
 		>
 	</div>
-	<NewsList posts={data.posts} />
+	<PostList
+		posts={data.posts}
+		postRoute="/news/[slug]"
+		emptyMessage="現在、お知らせはありません。"
+	/>
 </main>

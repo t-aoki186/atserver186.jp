@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import NewsList from '#lib/components/NewsList.svelte';
+	import PostList from '#lib/components/PostList.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -12,7 +12,11 @@
 	<section class="container mx-auto p-5 md:p-0">
 		<h1 class="my-10 text-3xl">・お知らせ</h1>
 		<hr class="main-hr" />
-		<NewsList posts={data.posts} />
+		<PostList
+			posts={data.posts}
+			postRoute="/news/[slug]"
+			emptyMessage="現在、お知らせはありません。"
+		/>
 		<a href={resolve('/news')} class="link-main mb-10">
 			<div class="link-main-underline">
 				<span>お知らせ一覧を確認する</span>
