@@ -36,9 +36,9 @@
 							<h1 class="text-xl">{link.title}</h1>
 							<p>{link.head}</p>
 							<div class="flex gap-4">
-								<span class="text-xs">{link.category}</span>
+								<span class="text-xs"><i class="fa-regular fa-folder mr-1"></i>{link.category}</span>
 								<span class="text-xs"><i class="fa-regular fa-file-lines mr-1"></i>{link.license}</span>
-								<span class="text-xs"><i class="fa-brands fa-{link.git}"></i>{link.git}</span>
+								<span class="text-xs"><i class="fa-brands fa-{link.git} mr-1"></i>{link.git === 'github' ? 'GitHub' : link.git === 'gitlab' ? 'GitLab' : link.git}</span>
 							</div>
 						</div>
 					</div>
