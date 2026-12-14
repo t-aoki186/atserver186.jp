@@ -18,7 +18,7 @@ ollamaでGPUを使えるようにするためにほかにもコマンドを入�
 
 まず、ollama公式サイトからWindows版のインストーラをダウンロードします。
 
-リンクはこちら [https://ollama.com/download](ollama.com/download) ファイルは約1GBほどあるので気長に待ちましょう。
+リンクはこちら [https://ollama.com/download](https://ollama.com/download) ファイルは約1GBほどあるので気長に待ちましょう。
 
 ダウンロードが完了したら、実行しインストーラに従ってインストールを進めてください。
 
@@ -56,7 +56,7 @@ ollama run deepseek-r1:14b
 ```
 （14b以外のモデルをダウンロードしたい場合はollama run deepseek-r1:モデルbと入力してください）
 
-詳しくはこちらを参考にしてください [https://ollama.com/library/deepseek-r1](ollama.com/library/deepseek-r1)
+詳しくはこちらを参考にしてください [https://ollama.com/library/deepseek-r1](https://ollama.com/library/deepseek-r1)
 
 14Bモデルは9.0GBあるのでダウンロードが終わるまで気長に待ちましょう。
 
@@ -79,7 +79,7 @@ ollama run deepseek-r1:14b
 ```
 
 まず、「DeepSeekについて教えて」と質問すると以下のような回答が返ってきました
-![https://pic.atserver186.jp/img/tohofes/thumbnail/webp/no-image.webp](画像がどっかいった)
+![画像がどっかいった](https://pic.atserver186.jp/img/tohofes/thumbnail/webp/no-image.webp)
 ↑画像がどっか行った
 
 見てみると日本語の中に中国語が混ざっています。
