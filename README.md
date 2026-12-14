@@ -44,3 +44,9 @@ pnpm dev
 ```
 
 ウィンドウを開く場合は`--open`を付けます。
+
+## サイトマップ
+
+`pnpm build` で `build/sitemap.xml` を自動生成します。静的生成された各ページの `<head>` から、`<title>` と `<meta name="description">` の値を取得します。値がない項目は省略されます。
+
+出力する項目は [`scripts/sitemap.ts`](scripts/sitemap.ts) の `sitemapFields` で変更できます。たとえば、ページの `<svelte:head>` に `<meta name="category" content="news" />` を追加し、`sitemapFields` に `{ element: 'category', metaName: 'category' }` を加えると、XML に `<ats:category>news</ats:category>` が出力されます。
