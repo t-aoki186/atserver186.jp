@@ -84,7 +84,20 @@
 		<hr class="main-hr" />
 	</section>
 	<section class="container mx-auto p-5 md:p-0">
-		<button type="button" class="">アニメーションをもう一度再生する</button>
-		<a href={resolve('/')} class="">開発を担当したサービス</a>
+		<div class="flex gap-5 my-10">
+			<button type="button" class="link-main mb-10">
+				<div class="link-main-underline">
+					<span>アニメーションをもう一度再生する</span>
+					<i class="fa-solid fa-arrow-right-long"></i>
+				</div>
+			</button>
+
+			<a href={resolve('/')} class="link-main mb-10">
+				<div class="link-main-underline">
+					<span>開発を担当したもの</span>
+					<i class="fa-solid fa-arrow-right-long"></i>
+				</div>
+			</a>
+		</div>
 	</section>
 </main>
