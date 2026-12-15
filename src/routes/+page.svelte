@@ -6,6 +6,24 @@
 	let { data }: PageProps = $props();
 </script>
 
+<svelte:head>
+	<title>ATSERVER</title>
+	<!--s:SEO-->
+	<meta name="description" content="ATSERVERは様々なWebサービス,ツールを提供する個人サイトです。" />
+	<meta
+		name="keywords"
+		content="自宅鯖,自宅サーバー,Server,homeserver,ブログ,電子工作,dev,時計,wiki,SNS,atserver,えーてぃーさーばー,Commina, 自作SNS, ATSERVER, 投稿, Webサービス"
+	/>
+	<meta name="category" content="page" />
+	<meta property="og:site_name" content="ATSERVER" />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://atserver186.jp/ogp.png" />
+	<meta property="og:title" content="ATSERVER" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@t_aoki186" />
+	<!--e:SEO-->
+</svelte:head>
+
 <main>
 	<section class="top-section"></section>
 
@@ -84,7 +102,7 @@
 		<hr class="main-hr" />
 	</section>
 	<section class="container mx-auto p-5 md:p-0">
-		<div class="flex gap-5 my-10">
+		<div class="my-10 flex gap-5">
 			<button type="button" class="link-main mb-10">
 				<div class="link-main-underline">
 					<span>アニメーションをもう一度再生する</span>

@@ -8,6 +8,7 @@
 <svelte:head>
 	<title>ブログ | ATSERVER</title>
 	<meta name="description" content="ATSERVERのブログ記事を掲載しています。" />
+	<meta name="category" content="blog" />
 </svelte:head>
 
 <main class="container mx-auto px-5 pt-28 pb-16">

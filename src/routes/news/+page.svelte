@@ -8,6 +8,7 @@
 <svelte:head>
 	<title>お知らせ | ATSERVER</title>
 	<meta name="description" content="ATSERVERからのお知らせを掲載しています。" />
+	<meta name="category" content="news" />
 </svelte:head>
 
 <main class="container mx-auto px-5 pt-28 pb-16">
