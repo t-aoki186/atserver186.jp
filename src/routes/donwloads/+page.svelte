@@ -7,7 +7,18 @@
 			iconUrl: 'https://pic.atserver186.jp/img/atserver/root/ats_logo.webp',
 			category: 'AndroidApp',
 			license: 'MIT License',
-			git: 'github'
+			faicat: 'brands',
+			faii: 'github'
+		},
+		{
+			href: 'https://makerworld.com/ja/models/3608689-allied-telesis-at-x210-24gt-rack-mount-bracket#profileId-4135744',
+			title: 'Allied Telesis AT-x210-24GT ラックマウントブラケット',
+			head: 'Allied Telesis AT-x210-24GT用のラックマウントブラケットです。',
+			iconUrl: 'https://pic.atserver186.jp/img/atserver/root/ats_logo.webp',
+			category: '3DModel',
+			license: 'CC BY 4.0',
+			faicat: 'solid',
+			faii: 'cube'
 		}
 	];
 </script>
@@ -23,7 +34,7 @@
 	<hr class="main-hr mb-5" />
 	<ul>
 		{#each repoLinks as link (link)}
-			<li>
+			<li class="my-4">
 				<a href={link.href} target="_blank">
 					<div class="flex">
 						<div class="mr-4 rounded-2xl bg-gray-300 p-2">
@@ -39,11 +50,11 @@
 									><i class="fa-regular fa-file-lines mr-1"></i>{link.license}</span
 								>
 								<span class="text-xs"
-									><i class="fa-brands fa-{link.git} mr-1"></i>{link.git === 'github'
+									><i class="fa-{link.faicat} fa-{link.faii} mr-1"></i>{link.faii === 'github'
 										? 'GitHub'
-										: link.git === 'gitlab'
+										: link.faii === 'gitlab'
 											? 'GitLab'
-											: link.git}</span
+											: link.faii}</span
 								>
 							</div>
 						</div>
