@@ -18,7 +18,7 @@
 </svelte:head>
 
 <main class="container mx-auto px-5 pt-28 pb-16">
-	<h1 class="mb-10 text-3xl"><i class="fa-solid fa-gears mr-2"></i>ツール</h1>
+	<h1 class="mb-10 text-3xl"><i class="fa-solid fa-toolbox mr-2"></i>ツール</h1>
 	<hr class="main-hr mb-5" />
 	<div class="md:grid md:grid-cols-[3fr_1fr]">
 		<ul>
