@@ -56,14 +56,14 @@
 		{ href: resolve('/news'), label: 'News' },
 		{ href: resolve('/blog'), label: 'Blog' },
 		{ href: resolve('/'), label: 'Status' },
-		{ href: resolve('/'), label: 'Help' },
+		{ href: resolve('/help'), label: 'Help' },
 		{ href: 'https://github.com/t-aoki186/atserver186.jp/', label: 'Saucecode' }
 	];
 
 	const policiesMenuLinks = [
-		{ href: resolve('/'), label: 'Policies' },
-		{ href: resolve('/'), label: 'Privacy' },
-		{ href: resolve('/'), label: 'Cookie Settings' },
+		{ href: resolve('/help/[slug]', {slug: 'policies'}), label: 'Policies' },
+		{ href: resolve('/help/[slug]', {slug: 'privacy'}), label: 'Privacy' },
+		{ href: resolve('/help/[slug]', {slug: 'cookie'}), label: 'Cookie Settings' },
 		{ href: resolve('/'), label: 'Licenses' }
 	];
 
