@@ -36,7 +36,7 @@
 						<div class="flex">
 							<div class="mr-4 flex aspect-square h-17 w-17 flex-col rounded-2xl bg-gray-300 p-2">
 								<img
-									src={link.iconUrl}
+									src={link.iconCate === 'image' ? link.iconUrl : undefined}
 									alt="text"
 									class="h-15 w-15 {link.iconCate === 'image'
 										? ''

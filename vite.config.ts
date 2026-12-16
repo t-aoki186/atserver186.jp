@@ -10,11 +10,12 @@ import { fileURLToPath } from 'node:url';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { withSitemap } from './scripts/sitemap.ts';
+import { packageLicenses } from './scripts/licenses.ts';
 const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [enhancedImages(), tailwindcss(), sveltekit({
+  plugins: [packageLicenses(), enhancedImages(), tailwindcss(), sveltekit({
     compilerOptions: {
       // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
       runes: ({

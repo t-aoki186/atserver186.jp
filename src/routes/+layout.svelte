@@ -64,7 +64,7 @@
 		{ href: resolve('/help/[slug]', {slug: 'policies'}), label: 'Policies' },
 		{ href: resolve('/help/[slug]', {slug: 'privacy'}), label: 'Privacy' },
 		{ href: resolve('/help/[slug]', {slug: 'cookie'}), label: 'Cookie Settings' },
-		{ href: resolve('/'), label: 'Licenses' }
+		{ href: resolve('/help/license'), label: 'Licenses' }
 	];
 
 	afterNavigate(() => (openedHeader = false));
@@ -145,7 +145,7 @@
 					>
 				</li>
 				<li>
-					<a href={resolve('/')} class="text-xs" title="オープンソースライセンス"
+					<a href={resolve('/help/license')} class="text-xs" title="オープンソースライセンス"
 						><i class="fa-regular fa-file-lines"></i></a
 					>
 				</li>
