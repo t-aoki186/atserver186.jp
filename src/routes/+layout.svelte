@@ -56,7 +56,8 @@
 		{ href: resolve('/news'), label: 'News' },
 		{ href: resolve('/blog'), label: 'Blog' },
 		{ href: resolve('/'), label: 'Status' },
-		{ href: resolve('/'), label: 'Help' }
+		{ href: resolve('/'), label: 'Help' },
+		{ href: 'https://github.com/t-aoki186/atserver186.jp/', label: 'Saucecode' }
 	];
 
 	const policiesMenuLinks = [
@@ -139,7 +140,7 @@
 					<span>|</span>
 				</li>
 				<li>
-					<a href={resolve('/')} class="text-xs" title="ソースコード"
+					<a href="https://github.com/t-aoki186/atserver186.jp/" class="text-xs" title="ソースコード" target="_blank"
 						><i class="fa-solid fa-code"></i></a
 					>
 				</li>
