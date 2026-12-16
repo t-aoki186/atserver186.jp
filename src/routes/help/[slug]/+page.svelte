@@ -6,9 +6,9 @@
 </script>
 
 <svelte:head>
-	<title>{data.title} | ブログ | ATSERVER</title>
+	<title>{data.title} | ヘルプ | ATSERVER</title>
 	<meta name="description" content="ATSERVERのブログ記事を掲載しています。" />
-	<meta name="category" content="blog,article" />
+	<meta name="category" content="help,article" />
 </svelte:head>
 
 <main class="mx-auto max-w-4xl px-5 pt-28 pb-16">
@@ -21,9 +21,9 @@
 			<data.content />
 		</div>
 	</article>
-	<a href={resolve('/blog')} class="link-main mb-10">
+	<a href={resolve('/help')} class="link-main mb-10">
 		<div class="link-main-underline">
-			<span>ブログ一覧に戻る</span>
+			<span>一覧に戻る</span>
 			<i class="fa-solid fa-arrow-right-long"></i>
 		</div>
 	</a>
