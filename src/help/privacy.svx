@@ -27,3 +27,5 @@ ATSERVER（以下「当サイト」）は、ユーザーの個人情報の保護
 
 第5条（免責事項）
 当サイトからのリンク先や、広告掲載先などで生じたトラブルについては、当サイトは一切の責任を負いかねます。
+
+[GitHubで変更履歴を確認する](https://github.com/t-aoki186/atserver186.jp/commits/rewrite/static/src/help/cookie.svx)
