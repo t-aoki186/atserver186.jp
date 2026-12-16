@@ -54,7 +54,7 @@
 	</section>
 
 	<section class="container mx-auto p-5 md:p-0">
-		<h1 class="my-10 text-3xl">・このサイトについて</h1>
+		<h1 class="my-10 text-3xl" id="about">・このサイトについて</h1>
 
 		<div class="md:grid md:grid-cols-2">
 			<div class="flex">
