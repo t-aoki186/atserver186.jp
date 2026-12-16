@@ -89,5 +89,3 @@
 		</div>
 	</div>
 </main>
-
-<!--### memo: +layout.svelteのsocialLinksと同様に書く。 -->
