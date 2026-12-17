@@ -2,7 +2,6 @@
 	display: inline-block;
 	width: 1.2em; /* 文字サイズに合わせる */
 	height: 1.2em;
-    margin-bottom: 8px;
 	background-color: currentColor; /* 文字色と同じ色にする */
 	-webkit-mask-repeat: no-repeat;
 	mask-repeat: no-repeat;
