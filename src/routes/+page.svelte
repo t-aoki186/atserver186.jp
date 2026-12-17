@@ -112,7 +112,7 @@
 
 			<a href={resolve('/portfolio')} class="link-main mb-10">
 				<div class="link-main-underline">
-					<span>開発を担当したもの</span>
+					<span>ポートフォリオを見る</span>
 					<i class="fa-solid fa-arrow-right-long"></i>
 				</div>
 			</a>

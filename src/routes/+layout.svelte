@@ -55,8 +55,8 @@
 		{ href: resolve('#about'), label: 'About' },
 		{ href: resolve('/news'), label: 'News' },
 		{ href: resolve('/blog'), label: 'Blog' },
-		{ href: resolve('/'), label: 'Status' },
 		{ href: resolve('/help'), label: 'Help' },
+		{ href: resolve('/portfolio'), label: 'Portfolio' },
 		{ href: 'https://github.com/t-aoki186/atserver186.jp/', label: 'Saucecode' }
 	];
 
