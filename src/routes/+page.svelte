@@ -110,7 +110,7 @@
 				</div>
 			</button>
 
-			<a href={resolve('/')} class="link-main mb-10">
+			<a href={resolve('/portfolio')} class="link-main mb-10">
 				<div class="link-main-underline">
 					<span>開発を担当したもの</span>
 					<i class="fa-solid fa-arrow-right-long"></i>
