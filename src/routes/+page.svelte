@@ -87,10 +87,76 @@
 
 	const mutualLinks = [
 		{
-			title: 'ATSERVER',
-			href: 'https://atserver186.jp',
-			favicon: 'https://atserver186.jp/_app/immutable/assets/favicon.DuSRfhJ2.png',
-			bannerImg: 'https://atserver186.jp/img/banner.png'
+			title: 'LinkServer',
+			href: 'https://linkserver.jp/',
+			favicon: 'https://linkserver.jp/img/favicon.ico',
+			bannerImg: 'https://linkserver.jp/banner.JPG'
+		},
+		{
+			title: '256Server',
+			href: 'https://256server.com',
+			favicon: 'https://raw.githubusercontent.com/256-daisuki/256server/refs/heads/main/favicon.ico',
+			bannerImg: 'https://256server.com/image/banner/256server.png'
+		},
+		{
+			title: 'Senpai114514',
+			href: 'https://senpai114514.icu',
+			favicon: 'https://senpai114514.icu/favicon.ico',
+			bannerImg: ''
+		},
+		{
+			title: 'Nordbahnhof',
+			href: 'https://n0rdb4hnh0f.com/',
+			favicon: '',
+			bannerImg: ''
+		},
+		{
+			title: 'kaeruの帰ル場所',
+			href: 'https://www.kaerubasyo.com/',
+			favicon: '',
+			bannerImg: ''
+		},
+		{
+			title: 'うまいだんご',
+			href: 'https://umaii.f5.si/',
+			favicon: 'https://umaii.f5.si/img/favicon.png',
+			bannerImg: 'https://umaii.f5.si/img/banner.png'
+		},
+		{
+			title: 'Atuatu Hhakumai',
+			href: 'https://atuatu-hhakumai.github.io/',
+			favicon: '',
+			bannerImg: ''
+		},
+		{
+			title: 'イサミーズサービス',
+			href: 'https://isami.moe',
+			favicon: '',
+			bannerImg: 'https://isami.moe/images/pw-banner.png'
+		},
+		{
+			title: 'ななしぃ',
+			href: 'https://nanasi-rasi.net/',
+			favicon: 'https://nanasi-rasi.net/favicon.ico',
+			bannerImg: ''
+		},
+		{
+			title: "Jüw's Page",
+			href: 'https://drsb.f5.si/',
+			favicon: 'https://drsb.f5.si/favicon.ico',
+			bannerImg: 'https://drsb.f5.si/img/banner.png'
+		},
+		{
+			title: '丼猫のウェブサイト',
+			href: 'https://donneko.net/',
+			favicon: 'https://donneko.net/favicon.ico',
+			bannerImg: 'https://donneko.net/banner.png'
+		},
+		{
+			title: 'imoutoid informal archive',
+			href: 'https://www.imoutoid.net/',
+			favicon: 'https://yusei193.github.io/favicon.ico',
+			bannerImg: 'https://yusei193.github.io/imoutoid-audio/links/banner.png'
 		}
 	];
 
