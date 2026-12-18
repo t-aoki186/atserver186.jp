@@ -63,4 +63,6 @@ Algolia のダッシュボードで対象のインデックスを開き、**Add 
 
 JSON 配列の各レコードには、ページのパスを基にした `objectID`、絶対 URL の `url`、`title`、`description`、`<meta name="category">` をカンマで区切った `categories`、`<main>` の本文 `content` が入ります。
 
+記事名で検索できるように、Algolia の **Searchable attributes** を明示的に設定する場合は `title` を含めてください。検索結果のリンクにはレコードの `url` をそのまま使うため、ローカルプレビューでも公開サイトに移動します。
+
 [Algolia のレコードサイズ制限](https://support.algolia.com/hc/en-us/articles/4406981897617-Is-there-a-size-limit-for-my-index-records)に合わせ、1 件が 10,000 バイトを超える場合は本文を分割します。2 件目以降の `objectID` には `#2`、`#3` と連番を付けます。検索結果をページごとにまとめるには、Algolia で `attributeForDistinct` を `url` に設定し、`distinct` を有効にします。
