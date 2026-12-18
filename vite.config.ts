@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
-import { withSitemap } from './scripts/sitemap.ts';
+import { withPageIndexes } from './scripts/page-indexes.ts';
 import { packageLicenses } from './scripts/licenses.ts';
 const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
 
@@ -22,7 +22,7 @@ export default defineConfig({
         filename
       }) => filename.split(/[/\\]/).includes('node_modules') ? undefined : true
     },
-    adapter: withSitemap(adapter()),
+    adapter: withPageIndexes(adapter()),
     preprocess: [mdsvex({
       extensions: ['.svx', '.md']
     })],
