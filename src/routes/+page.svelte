@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import PostList from '#lib/components/PostList.svelte';
 	import type { PageProps } from './$types';
 	import { onMount } from 'svelte';
@@ -81,6 +81,23 @@
 	});
 
 	let { data }: PageProps = $props();
+
+	const fallbackFavicon = asset('images/fallback_favicon.png');
+	const fallbackBanner = asset('images/fallback_bunner.png');
+
+	const mutualLinks = [
+		{
+			title: 'ATSERVER',
+			href: 'https://atserver186.jp',
+			favicon: 'https://atserver186.jp/_app/immutable/assets/favicon.DuSRfhJ2.png',
+			bannerImg: 'https://atserver186.jp/img/banner.png'
+		}
+	];
+
+	function useFallback(img: Element, fallback: string) {
+		if (img.getAttribute('src') === fallback) return;
+		img.setAttribute('src', fallback);
+	}
 </script>
 
 <svelte:head>
@@ -114,7 +131,7 @@
 							: 5000}
 					>
 						{#if slide.type === 'image'}
-							<img src={slide.src} alt={slide.alt} class="rounded-xl"/>
+							<img src={slide.src} alt={slide.alt} class="rounded-xl" />
 						{:else}
 							<video
 								src={slide.src}
@@ -150,7 +167,6 @@
 
 	<section class="container mx-auto p-5 md:p-0">
 		<h1 class="my-10 text-3xl">・お知らせ</h1>
-		<hr class="main-hr" />
 		<PostList
 			posts={data.posts}
 			postRoute="/news/[slug]"
@@ -162,6 +178,7 @@
 				<i class="fa-solid fa-arrow-right-long"></i>
 			</div>
 		</a>
+		<hr class="main-hr" />
 	</section>
 
 	<section class="container mx-auto p-5 md:p-0">
@@ -207,6 +224,40 @@
 
 		<hr class="main-hr" />
 	</section>
+
+	<section class="container mx-auto p-5 md:p-0">
+		<h1 class="my-10 text-3xl">・相互リンク</h1>
+		<div class="mt-2 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+			{#each mutualLinks as link (link.href)}
+				<a
+					href={link.href}
+					class="rounded-lg border border-gray-400 p-2 transition hover:bg-gray-300"
+					target="_blank"
+				>
+					<div class="flex items-center gap-2">
+						<img
+							src={link.favicon || fallbackFavicon}
+							onerror={(e) => useFallback(e.currentTarget, fallbackFavicon)}
+							class="size-9 shrink-0 rounded-full md:size-12.5"
+							alt={link.title}
+						/>
+						<img
+							src={link.bannerImg || fallbackBanner}
+							onerror={(e) => useFallback(e.currentTarget, fallbackBanner)}
+							class="min-w-0 flex-1 rounded-sm object-contain"
+							alt={`${link.title}のバナー`}
+						/>
+					</div>
+					<div class="mt-1 flex">
+						<p>{link.title}</p>
+						<i class="fa-solid fa-up-right-from-square mt-auto ml-auto md:my-auto"></i>
+					</div>
+				</a>
+			{/each}
+		</div>
+		<hr class="main-hr" />
+	</section>
+
 	<section class="container mx-auto p-5 md:p-0">
 		<h1 class="my-10 text-3xl">・アクセスカウンター</h1>
 		<img
