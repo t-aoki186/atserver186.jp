@@ -95,7 +95,8 @@
 		{
 			title: '256Server',
 			href: 'https://256server.com',
-			favicon: 'https://raw.githubusercontent.com/256-daisuki/256server/refs/heads/main/favicon.ico',
+			favicon:
+				'https://raw.githubusercontent.com/256-daisuki/256server/refs/heads/main/favicon.ico',
 			bannerImg: 'https://256server.com/image/banner/256server.png'
 		},
 		{
@@ -163,6 +164,20 @@
 	function useFallback(img: Element, fallback: string) {
 		if (img.getAttribute('src') === fallback) return;
 		img.setAttribute('src', fallback);
+	}
+
+	const bannerLink = 'https://pic.atserver186.jp/img/atserver/root/banner.png';
+
+	let message = $state('');
+
+	async function copyLink(href: string) {
+		try {
+			const absoluteUrl = new URL(href, document.baseURI).href;
+			await navigator.clipboard.writeText(absoluteUrl);
+			message = 'バナーのリンクをコピーしました';
+		} catch {
+			message = 'コピーに失敗しました';
+		}
 	}
 </script>
 
@@ -320,6 +335,15 @@
 					</div>
 				</a>
 			{/each}
+		</div>
+		<div class="my-4">
+			<h3 class="text-xl">画像クリックで当サイトのバナーをコピー</h3>
+			<div class="flex flex-col mt-2">
+				<button type="button" onclick={() => copyLink(bannerLink)} class="cursor-pointer">
+					<img src={bannerLink} alt="バナー" class="rounded-sm" />
+				</button>
+				<span role="status">{message}</span>
+			</div>
 		</div>
 		<hr class="main-hr" />
 	</section>
