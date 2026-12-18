@@ -2,6 +2,83 @@
 	import { resolve } from '$app/paths';
 	import PostList from '#lib/components/PostList.svelte';
 	import type { PageProps } from './$types';
+	import { onMount } from 'svelte';
+	import Swiper from 'swiper';
+	import { A11y, Autoplay, Keyboard, Manipulation, Navigation, Pagination } from 'swiper/modules';
+	import 'swiper/css';
+	import 'swiper/css/navigation';
+	import 'swiper/css/pagination';
+
+	type Slide = {
+		type: 'image' | 'video';
+		src: string;
+		alt: string;
+		href?: string;
+		linkLabel?: string;
+		poster?: string;
+		captions?: string;
+		time?: number | string;
+		once?: boolean | 'true' | 'false';
+	};
+
+	const slides: Slide[] = [
+		{
+			type: 'video',
+			src: 'https://pic.atserver186.jp/img/atserver/root/tp_swiper_1.mp4',
+			alt: 'ATSERVERロゴ',
+			time: '3500',
+			once: 'true'
+		},
+		{
+			type: 'image',
+			src: 'https://pic.atserver186.jp/img/atserver/root/tp-s1-2610-c.webp?v=2',
+			alt: 'サーバーの画像'
+		},
+		{
+			type: 'image',
+			src: 'https://pic.atserver186.jp/img/atserver/root/tp-s2-2610-c.webp?v=2',
+			alt: 'サーバーの画像'
+		}
+	];
+
+	let slider: HTMLDivElement;
+	onMount(() => {
+		const playActiveVideo = (activeSlide: HTMLElement | undefined) => {
+			slider.querySelectorAll('video').forEach((video) => {
+				video.pause();
+				video.currentTime = 0;
+			});
+			const video = activeSlide?.querySelector('video');
+			if (video) void video.play().catch(() => {});
+		};
+		const swiper = new Swiper(slider, {
+			modules: [A11y, Autoplay, Keyboard, Manipulation, Navigation, Pagination],
+			rewind: true,
+			preventInteractionOnTransition: true,
+			autoplay: slides.length > 1 ? { delay: 5000, disableOnInteraction: false } : false,
+			keyboard: { enabled: true, onlyInViewport: true },
+			navigation: { nextEl: '.top-swiper-next', prevEl: '.top-swiper-prev' },
+			pagination: { el: '.top-swiper-pagination', clickable: true },
+			a11y: {
+				prevSlideMessage: '前のスライド',
+				nextSlideMessage: '次のスライド',
+				paginationBulletMessage: '{{index}}枚目のスライドへ'
+			},
+			on: {
+				slideChangeTransitionStart: (instance) =>
+					playActiveVideo(instance.slides[instance.activeIndex]),
+				slideChangeTransitionEnd(instance) {
+					const previous = instance.slides[instance.previousIndex];
+					if (previous?.dataset.once !== 'true') return;
+
+					instance.removeSlide(instance.previousIndex);
+					if (instance.slides.length === 1) instance.autoplay.stop();
+				}
+			}
+		});
+		playActiveVideo(swiper.slides[swiper.activeIndex]);
+		return () => swiper.destroy();
+	});
 
 	let { data }: PageProps = $props();
 </script>
@@ -25,7 +102,41 @@
 </svelte:head>
 
 <main>
-	<section class="top-section"></section>
+	<section class="top-section" aria-label="注目情報">
+		<div class="swiper top-swiper" bind:this={slider}>
+			<div class="swiper-wrapper">
+				{#each slides as slide (slide)}
+					<div
+						class="swiper-slide top-slide"
+						data-once={slide.once}
+						data-swiper-autoplay={Number.isFinite(Number(slide.time)) && Number(slide.time) > 0
+							? Number(slide.time)
+							: 5000}
+					>
+						{#if slide.type === 'image'}
+							<img src={slide.src} alt={slide.alt} />
+						{:else}
+							<video
+								src={slide.src}
+								poster={slide.poster}
+								aria-label={slide.alt}
+								playsinline
+								muted
+								loop={slide.once !== true && slide.once !== 'true'}
+							>
+								<track kind="captions" src={slide.captions} srclang="ja" label="日本語" />
+							</video>
+						{/if}
+					</div>
+				{/each}
+			</div>
+			{#if slides.length > 1}
+				<div class="swiper-button-prev top-swiper-prev"></div>
+				<div class="swiper-button-next top-swiper-next"></div>
+				<div class="swiper-pagination top-swiper-pagination"></div>
+			{/if}
+		</div>
+	</section>
 
 	<section class="container mx-auto p-5 md:p-0">
 		<h1 class="my-10 text-3xl">・お知らせ</h1>
@@ -119,3 +230,26 @@
 		</div>
 	</section>
 </main>
+
+<style>
+	.top-swiper {
+		width: 100%;
+		height: 100%;
+		--swiper-theme-color: #383838;
+	}
+
+	.top-slide {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1.5rem;
+		padding: 5rem 4rem;
+	}
+
+	.top-slide img,
+	.top-slide video {
+		max-height: 75vh;
+		object-fit: contain;
+	}
+</style>
