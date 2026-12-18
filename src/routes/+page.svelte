@@ -102,7 +102,7 @@
 </svelte:head>
 
 <main>
-	<section class="top-section" aria-label="注目情報">
+	<section class="top-section">
 		<div class="swiper top-swiper" bind:this={slider}>
 			<div class="swiper-wrapper">
 				{#each slides as slide (slide)}
@@ -114,12 +114,13 @@
 							: 5000}
 					>
 						{#if slide.type === 'image'}
-							<img src={slide.src} alt={slide.alt} />
+							<img src={slide.src} alt={slide.alt} class="rounded-xl"/>
 						{:else}
 							<video
 								src={slide.src}
 								poster={slide.poster}
 								aria-label={slide.alt}
+								class="rounded-xl"
 								playsinline
 								muted
 								loop={slide.once !== true && slide.once !== 'true'}
