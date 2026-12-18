@@ -2,6 +2,7 @@
 	import './layout.css';
 	import './custom-icon.css';
 	import favicon from '#lib/assets/favicon.ico';
+	import SearchDialog from '#lib/components/SearchDialog.svelte';
 	import type { LayoutProps } from './$types';
 	import { resolve } from '$app/paths';
 	import { afterNavigate } from '$app/navigation';
@@ -15,6 +16,7 @@
 	let openedFooterInfo = $state(false);
 	let openedFooterPolicies = $state(false);
 	let menuButton: HTMLButtonElement;
+	let searchDialog: SearchDialog;
 
 	const mobileLinks = [
 		{ href: resolve('/'), label: 'ホーム', icon: 'fa-house' },
@@ -83,7 +85,17 @@
 		openedHeader = !openedHeader;
 	}
 
+	function openSearch() {
+		openedHeader = false;
+		searchDialog.show();
+	}
+
 	function handleKeydown(event: KeyboardEvent) {
+		if (event.isComposing || event.defaultPrevented) return;
+		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+			event.preventDefault();
+			openSearch();
+		}
 		if (event.key === 'Escape' && openedHeader) {
 			openedHeader = false;
 			menuButton?.focus();
@@ -119,14 +131,13 @@
 				<li>
 					<button
 						type="button"
+						aria-label="検索"
+						aria-haspopup="dialog"
+						aria-keyshortcuts="Control+k Meta+k"
+						onclick={openSearch}
 						class="cursor-pointer rounded-sm px-1 py-0.5 text-xs sm:border sm:bg-gray-300/40"
 					>
-						<div class="hidden sm:flex">
-							<kbd><i class="fa-solid fa-magnifying-glass"></i>Ctrl&plus;k</kbd>
-						</div>
-						<div class="flex sm:hidden">
-							<i class="fa-solid fa-magnifying-glass"></i>
-						</div>
+						<kbd><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Ctrl+K</kbd>
 					</button>
 				</li>
 				{#each mobileLinks as link (link.href)}
@@ -152,7 +163,13 @@
 			</ul>
 		</nav>
 		<div class="ml-auto flex items-center gap-1 sm:hidden">
-			<button type="button" class="header-icon-button" aria-label="検索">
+			<button
+				type="button"
+				class="header-icon-button"
+				aria-label="検索"
+				aria-haspopup="dialog"
+				onclick={openSearch}
+			>
 				<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
 			</button>
 			<button
@@ -195,6 +212,8 @@
 		</div>
 	</div>
 </header>
+
+<SearchDialog bind:this={searchDialog} />
 
 <section class="min-h-screen">
 	{@render children()}
