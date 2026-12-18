@@ -263,16 +263,6 @@
 	</section>
 
 	<section class="container mx-auto p-5 md:p-0">
-		<h1 class="my-10 text-3xl">・ツール</h1>
-		<hr class="main-hr" />
-	</section>
-
-	<section class="container mx-auto p-5 md:p-0">
-		<h1 class="my-10 text-3xl">・サービス</h1>
-		<hr class="main-hr" />
-	</section>
-
-	<section class="container mx-auto p-5 md:p-0">
 		<h1 class="my-10 text-3xl" id="about">・このサイトについて</h1>
 
 		<div class="md:grid md:grid-cols-2">
@@ -338,7 +328,7 @@
 		</div>
 		<div class="my-4">
 			<h3 class="text-xl">画像クリックで当サイトのバナーをコピー</h3>
-			<div class="flex flex-col mt-2">
+			<div class="mt-2 flex flex-col">
 				<button type="button" onclick={() => copyLink(bannerLink)} class="cursor-pointer">
 					<img src={bannerLink} alt="バナー" class="rounded-sm" />
 				</button>
@@ -364,21 +354,12 @@
 		<hr class="main-hr" />
 	</section>
 	<section class="container mx-auto p-5 md:p-0">
-		<div class="my-10 flex gap-5">
-			<button type="button" class="link-main mb-10">
-				<div class="link-main-underline">
-					<span>アニメーションをもう一度再生する</span>
-					<i class="fa-solid fa-arrow-right-long"></i>
-				</div>
-			</button>
-
-			<a href={resolve('/portfolio')} class="link-main mb-10">
-				<div class="link-main-underline">
-					<span>ポートフォリオを見る</span>
-					<i class="fa-solid fa-arrow-right-long"></i>
-				</div>
-			</a>
-		</div>
+		<a href={resolve('/portfolio')} class="link-main my-10">
+			<div class="link-main-underline">
+				<span>ポートフォリオを見る</span>
+				<i class="fa-solid fa-arrow-right-long"></i>
+			</div>
+		</a>
 	</section>
 </main>
 
