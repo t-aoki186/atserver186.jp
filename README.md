@@ -50,3 +50,13 @@ pnpm dev
 `pnpm build` で `build/sitemap.xml` を自動生成します。静的生成された各ページの `<head>` から、`<title>` と `<meta name="description">` の値を取得します。値がない項目は省略されます。
 
 出力する項目は [`scripts/sitemap.ts`](scripts/sitemap.ts) の `sitemapFields` で変更できます。たとえば、ページの `<svelte:head>` に `<meta name="category" content="news" />` を追加し、`sitemapFields` に `{ element: 'category', metaName: 'category' }` を加えると、XML に `<ats:category>news</ats:category>` が出力されます。
+
+## Algolia 用の検索データ
+
+`pnpm build` でサイトマップと同じ静的ページから `build/algolia.json` を生成します。ビルドに API キーは不要で、Algolia への送信も行いません。
+
+Algolia のダッシュボードで対象のインデックスを開き、**Add records**（空のインデックスでは **Upload records**）→ **Upload file** から JSON を[アップロード](https://www.algolia.com/doc/guides/sending-and-managing-data/send-and-update-your-data/how-to/importing-from-the-dashboard)します。再インポートで同じ `objectID` のレコードは更新されます。ページの削除や本文の短縮でファイルから消えたレコードは自動削除されません。
+
+JSON 配列の各レコードには、ページのパスを基にした `objectID`、絶対 URL の `url`、`title`、`description`、`<meta name="category">` をカンマで区切った `categories`、`<main>` の本文 `content` が入ります。
+
+[Algolia のレコードサイズ制限](https://support.algolia.com/hc/en-us/articles/4406981897617-Is-there-a-size-limit-for-my-index-records)に合わせ、1 件が 10,000 バイトを超える場合は本文を分割します。2 件目以降の `objectID` には `#2`、`#3` と連番を付けます。検索結果をページごとにまとめるには、Algolia で `attributeForDistinct` を `url` に設定し、`distinct` を有効にします。
