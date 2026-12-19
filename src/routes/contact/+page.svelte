@@ -1,43 +1,20 @@
-<script>
-	const { data } = $props();
-
-	let pageTitle = 'お問い合わせ';
-</script>
-
 <svelte:head>
-	<title>{pageTitle} | {data.site_title}</title>
-	<meta property="og:title" content="{pageTitle} | {data.site_title}" />
+	<title>お問い合わせ | ATSERVER</title>
+	<meta name="description" content="example" />
+	<meta name="category" content="service" />
 </svelte:head>
 
-<main class="mt-15 mr-1 ml-1 min-h-screen">
-	<div class="container m-auto mt-25 border-b-2 border-b-(--main-text-color)">
-		<p class="tf26-page-title" style="color: black; margin-bottom: 0;">{pageTitle}</p>
-	</div>
-	<section class="container mx-auto mt-25 mb-25">
-		<p class="mt-6 mb-6 text-lg md:mt-10 md:mb-10 md:text-xl">
-			以下のお問い合わせフォームもしくはメールアドレスからお問い合わせください。<br />
-			クリックするとメールソフトが起動します。<br />
-			なお、返信にはお時間をいただく場合がございます。ご了承ください。
-		</p>
-		<a
-			href="https://legacy.atserver186.jp/public/atserver186.jp/inquiry/"
-			class="link-main"
-			target="_blank"
+<main class="container mx-auto px-5 pt-28 pb-16">
+	<h1 class="mb-10 text-3xl"><i class="fa-solid fa-envelope mr-2"></i>お問い合わせ</h1>
+	<hr class="main-hr mb-5" />
+	<a href="mailto:t.aoki.denshi@gmail.com" class="text-xl underline">t.aoki.denshi@gmail.com</a>
+	<br />
+	<div class="mt-4">
+		<a href="https://github.com/t-aoki186/" class="text-xl" title="GitHub"
+			><i class="fa-brands fa-github"></i></a
 		>
-			<div class="link-main-underline">
-				<i class="fa-solid fa-arrow-right-long"></i>
-				<span>お問い合わせフォーム</span>
-			</div>
-		</a>
-		<a href="mailto:84th.tccaoki@gmail.com" class="link-main mt-4" target="_blank">
-			<div class="link-main-underline">
-				<i class="fa-solid fa-envelope"></i>
-				<span>84th.tccaoki[at]gmail.com</span>
-			</div>
-		</a>
-	</section>
+		<a href="https:///x.com/t_aoki186/" class="text-xl" title="X(Twitter)"
+			><i class="fa-brands fa-x-twitter"></i></a
+		>
+	</div>
 </main>
-<ol class="main-breadcrumb container mx-auto">
-	<li><a href="/">ホーム</a></li>
-	<li>{pageTitle}</li>
-</ol>

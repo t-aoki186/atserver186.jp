@@ -1,0 +1,11 @@
+---
+title: クッキーについて
+author: 青木
+date: 2026-12-16
+category: update
+heading: 
+edited: 0
+thumbnail: https://pic.atserver186.jp/img/tohofes/thumbnail/webp/no-image.webp
+---
+
+[GitHubで変更履歴を確認する](https://github.com/t-aoki186/atserver186.jp/commits/rewrite/static/src/help/cookie.svx)
