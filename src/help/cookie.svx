@@ -8,4 +8,10 @@ edited: 0
 thumbnail: https://pic.atserver186.jp/img/tohofes/thumbnail/webp/no-image.webp
 ---
 
+当サイトでは、どのページがよく読まれているかを把握し、サイトを改善するために Google Analytics を利用しています。
+Google Analytics は Cookie を使ってブラウザを識別し、閲覧したページの URL やタイトル、参照元などの情報を Google に送信します。
+
+情報の取り扱いについては、[Google によるデータの利用方法](https://policies.google.com/technologies/partner-sites?hl=ja)をご覧ください。
+計測を無効にするには、対応ブラウザに [Google アナリティクス オプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)をインストールしてください。
+
 [GitHubで変更履歴を確認する](https://github.com/t-aoki186/atserver186.jp/commits/rewrite/static/src/help/cookie.svx)

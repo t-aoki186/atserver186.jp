@@ -2,6 +2,21 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
+		<!-- Google Analytics -->
+		<script>
+			if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+				window.dataLayer = window.dataLayer || [];
+				window.gtag = function () {
+					window.dataLayer.push(arguments);
+				};
+				window.gtag('js', new Date());
+
+				const tag = document.createElement('script');
+				tag.async = true;
+				tag.src = 'https://www.googletagmanager.com/gtm.js?id=G-39T3C88NFN';
+				document.head.append(tag);
+			}
+		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
 		%sveltekit.head%
