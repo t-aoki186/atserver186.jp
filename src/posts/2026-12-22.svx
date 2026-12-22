@@ -1,0 +1,18 @@
+---
+title: 【更新】サイトの構成・内容を大幅に刷新しました。
+author: 青木
+date: 2026-12-22
+category: update
+heading: 
+edited: 0
+thumbnail: https://pic.atserver186.jp/img/tohofes/thumbnail/webp/no-image.webp
+---
+
+脆弱性への対応のしやすさのため、Svleteの動的ビルドから静的ビルドに切り替え、デザインやページ構成を開発し直しました。
+
+これにより、一部のリンクやサービスがご利用いただけなくなりますことをご了承ください。
+
+お問い合わせはこちらよりお願いします。
+[お問い合わせ](/contact)
+
+![当記事のアクセスカウンター](https://count.atserver186.jp/@atsnews_2026_12_22?name=atsnews_2026_12_22&theme=original-old&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=0)
