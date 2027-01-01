@@ -30,4 +30,4 @@ thumbnail: https://pic.atserver186.jp/img/tohofes/thumbnail/webp/no-image.webp
 本サービスは、変換の正確性や特定の目的への適合性を保証するものではありません。
 本サービスの利用によりユーザーまたは第三者に生じた損害（データ消失、システムエラー等）について、運営者は一切の責任を負わないものとします。
 
-[GitHubで変更履歴を確認する](https://github.com/t-aoki186/atserver186.jp/commits/rewrite/static/src/help/policies.svx)
+[GitHubで変更履歴を確認する](https://github.com/t-aoki186/atserver186.jp/commits/main/src/help/policies.svx)

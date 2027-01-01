@@ -14,4 +14,4 @@ Google Analytics は Cookie を使ってブラウザを識別し、閲覧した�
 情報の取り扱いについては、[Google によるデータの利用方法](https://policies.google.com/technologies/partner-sites?hl=ja)をご覧ください。
 計測を無効にするには、対応ブラウザに [Google アナリティクス オプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)をインストールしてください。
 
-[GitHubで変更履歴を確認する](https://github.com/t-aoki186/atserver186.jp/commits/rewrite/static/src/help/cookie.svx)
+[GitHubで変更履歴を確認する](https://github.com/t-aoki186/atserver186.jp/commits/main/src/help/cookie.svx)
