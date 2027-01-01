@@ -325,7 +325,7 @@
 		</div>
 	</div>
 	<!--e: sp-footer-->
-	<p class="text-white mb-4 text-base">&copy;&nbsp;{new Date().getFullYear()}&nbsp;ATSERVER&nbsp;·&nbsp;MIT&nbsp;License</p>
+	<p class="text-white mb-4 text-base">&copy;&nbsp;{new Date().getFullYear()}&nbsp;ATSERVER&nbsp;·&nbsp;<a href="https://github.com/t-aoki186/atserver186.jp/blob/main/LICENSE" target="_blank">MIT&nbsp;License</a></p>
 	<img
 		src="https://pic.atserver186.jp/img/atserver/root/alft_h.svg"
 		class="mx-auto opacity-70 invert"
