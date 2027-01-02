@@ -5,6 +5,10 @@
 
 [rewrite.atserver186.jp](https://rewrite.atserver186.jp)
 
+## 自動デプロイ
+
+`main` への push で GitHub Actions が静的サイトをビルドし、SSH 経由で nginx にデプロイします。[初期設定と切り戻しの手順](docs/ci_cd.md)を参照してください。
+
 ## コミットルール
 [Conventional Commits ( www.conventionalcommits.org/ja/v1.0.0/ )](https://www.conventionalcommits.org/ja/v1.0.0/)に基づきコミットを行います。
 

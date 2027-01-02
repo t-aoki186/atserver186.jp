@@ -1,7 +1,8 @@
 import type { Adapter, Builder } from '@sveltejs/kit';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { defaultTreeAdapter, parse, type DefaultTreeAdapterTypes } from 'parse5';
+import { httpErrors } from '../src/lib/http-errors.ts';
 import { algoliaRecords } from './algolia.ts';
 import { renderSitemap } from './sitemap.ts';
 
@@ -45,9 +46,7 @@ export function parsePage(pathname: string, html: string) {
 
 export type Page = ReturnType<typeof parsePage>;
 
-async function writePageIndexes(builder: Builder) {
-	// Write alongside the prerendered HTML so preview and the static adapter serve both files.
-	const directory = builder.getBuildDirectory('output/prerendered/pages');
+async function writePageIndexes(builder: Builder, directory: string) {
 	const entries = [...builder.prerendered.pages].sort(([a], [b]) => a.localeCompare(b, 'en'));
 	const pages: Page[] = [];
 	for (const [pathname, page] of entries) {
@@ -59,11 +58,26 @@ async function writePageIndexes(builder: Builder) {
 	await writeFile(join(directory, 'algolia.json'), JSON.stringify(pages.flatMap(algoliaRecords)));
 }
 
+// nginx serves these files at the original request URL, even when JS and assets are unavailable.
+async function writeErrorPages(directory: string) {
+	const template = await readFile('src/error.html', 'utf8');
+	const errors = join(directory, 'errors');
+	await mkdir(errors, { recursive: true });
+	for (const [status, message] of Object.entries(httpErrors)) {
+		const html = template
+			.replaceAll('%sveltekit.status%', status)
+			.replaceAll('%sveltekit.error.message%', message);
+		await writeFile(join(errors, `${status}.html`), html);
+	}
+}
+
 export function withPageIndexes(adapter: Adapter): Adapter {
 	return {
 		...adapter,
 		async adapt(builder) {
-			await writePageIndexes(builder);
+			const directory = builder.getBuildDirectory('output/prerendered/pages');
+			await writePageIndexes(builder, directory);
+			await writeErrorPages(directory);
 			await adapter.adapt(builder);
 		}
 	};
